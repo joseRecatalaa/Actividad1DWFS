@@ -1,0 +1,11 @@
+/* Estilos globales - TODO: generar con IA una línea visual coherente */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}

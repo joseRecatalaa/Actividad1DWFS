@@ -1,0 +1,33 @@
+import { Routes, Route } from 'react-router-dom'
+import Layout from '../components/Layout'
+import ProtectedRoute from '../components/ProtectedRoute'
+import Landing from '../views/Landing'
+import Login from '../views/Login'
+import Home from '../views/Home'
+import BookDetail from '../views/BookDetail'
+import Checkout from '../views/Checkout'
+import Profile from '../views/Profile'
+import NotFound from '../views/NotFound'
+
+function AppRouter() {
+  return (
+    <Routes>
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
+
+      <Route element={<Layout />}>
+        <Route path="/home" element={<Home />} />
+        <Route path="/books/:bookId" element={<BookDetail />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/profile" element={<Profile />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}
+
+export default AppRouter
