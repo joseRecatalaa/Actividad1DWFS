@@ -1,11 +1,12 @@
 .header {
-    /* Paleta */
-    --header-bg: #f7f1e6;
-    --header-bg-soft: #e8dcc8;
-    --header-text: #1b2536;
-    --header-text-dim: #5e5a52;
-    --header-accent: #a8673a;
-    --header-accent-hover: #8c5230;
+    /* Paleta (idéntica a la del footer) */
+    --header-bg: #1b2536;
+    --header-bg-soft: #26334a;
+    --header-border: #3a4a66;
+    --header-text: #f7f1e6;
+    --header-text-dim: #c9bfae;
+    --header-accent: #c58a5b;
+    --header-accent-hover: #d79d70;
 
     position: sticky;
     top: 0;
@@ -33,7 +34,7 @@
 
 /* Marca (primer enlace, hijo directo) */
 .header > a {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.4rem;
     font-weight: 700;
     color: var(--header-text);
@@ -95,8 +96,8 @@
     min-width: 0;
     font: inherit;
     color: var(--header-text);
-    background: #fff;
-    border: 1px solid var(--header-bg-soft);
+    background: var(--header-bg-soft);
+    border: 1px solid var(--header-border);
     border-right: none;
     border-radius: 4px 0 0 4px;
     padding: 0.5rem 0.75rem;
@@ -106,6 +107,7 @@
     color: var(--header-text-dim);
 }
 
+/* Botón principal: texto oscuro sobre cuero para buen contraste */
 .header button {
     font: inherit;
     font-weight: 600;
@@ -128,6 +130,23 @@
     display: flex;
     align-items: center;
     gap: 1.25rem;
+}
+
+/* Botones dentro de las acciones (p. ej. "Salir"): aspecto de enlace */
+.header > div button {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--header-text-dim);
+    font-weight: 400;
+    padding: 0.25rem 0;
+}
+
+.header > div button:hover {
+    background: none;
+    color: var(--header-text);
+    border-bottom-color: var(--header-accent);
 }
 
 /* Contador del carrito */

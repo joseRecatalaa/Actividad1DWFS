@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from '../components/Layout'
 import ProtectedRoute from '../components/ProtectedRoute'
-import Landing from '../views/Landing'
+import Landing from "../views/Landing/Landing.jsx"
 import Login from '../views/Login'
 import Home from '../views/Home'
 import BookDetail from '../views/BookDetail'

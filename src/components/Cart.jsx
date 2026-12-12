@@ -1,7 +1,7 @@
 import { useCart } from '../context/CartContext'
 import CartItem from './CartItem'
 
-function Cart() {
+export default function Cart() {
   const { items } = useCart()
 
   return (
@@ -15,4 +15,3 @@ function Cart() {
   )
 }
 
-export default Cart

@@ -1,4 +1,4 @@
-function Login() {
+export default function Login() {
   // TODO: formulario de login; si es correcto -> navigate('/profile')
   return (
     <section>
@@ -7,4 +7,3 @@ function Login() {
   )
 }
 
-export default Login

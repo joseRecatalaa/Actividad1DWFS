@@ -30,7 +30,7 @@
 
 /* Tipografía */
 .footer h2 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.6rem;
     font-weight: 700;
     margin: 0 0 0.75rem;
@@ -38,7 +38,7 @@
 }
 
 .footer h3 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 1.05rem;
     font-weight: 700;
     margin: 0 0 0.75rem;

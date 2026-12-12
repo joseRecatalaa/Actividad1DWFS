@@ -12,7 +12,6 @@ export default function Layout() {
       </main>
       {/* TODO: mostrar el carrito solo en Home y BookDetail */}
       <Cart />
-      <Footer />
     </>
   )
 }
