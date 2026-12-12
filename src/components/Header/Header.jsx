@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
+import "./Header.css"
 
-function Header() {
+export default function Header() {
   return (
-    <header>
+    <header className="header">
       <Link to="/home">Relatos de Papel</Link>
       {/* TODO: navegación, usuario, botón carrito */}
     </header>
   )
 }
 
-export default Header

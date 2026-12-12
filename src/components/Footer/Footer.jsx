@@ -1,5 +1,5 @@
-function Footer() {
-  return <footer>© Relatos de Papel</footer>
-}
+import "./Footer.css";
 
-export default Footer
+export default function Footer() {
+  return <footer className="footer">© Relatos de Papel</footer>
+}

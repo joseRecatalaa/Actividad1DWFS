@@ -1,0 +1,186 @@
+.header {
+    /* Paleta */
+    --header-bg: #f7f1e6;
+    --header-bg-soft: #e8dcc8;
+    --header-text: #1b2536;
+    --header-text-dim: #5e5a52;
+    --header-accent: #a8673a;
+    --header-accent-hover: #8c5230;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: var(--header-bg);
+    color: var(--header-text);
+    border-bottom: 1px solid var(--header-bg-soft);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.4;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: 0.85rem max(1.5rem, calc((100% - 1120px) / 2));
+    box-sizing: border-box;
+}
+
+.header *,
+.header *::before,
+.header *::after {
+    box-sizing: border-box;
+}
+
+/* Marca (primer enlace, hijo directo) */
+.header > a {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--header-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Enlaces */
+.header a {
+    color: var(--header-text);
+    text-decoration: none;
+}
+
+.header nav a,
+.header div a {
+    color: var(--header-text-dim);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+.header nav a:hover,
+.header div a:hover {
+    color: var(--header-text);
+    border-bottom-color: var(--header-accent);
+}
+
+/* Enlace activo (NavLink de react-router añade aria-current="page") */
+.header a[aria-current="page"] {
+    color: var(--header-text);
+    border-bottom-color: var(--header-accent);
+}
+
+.header a:focus-visible,
+.header input:focus-visible,
+.header button:focus-visible {
+    outline: 2px solid var(--header-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* Navegación */
+.header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* Buscador */
+.header form {
+    flex: 1;
+    max-width: 420px;
+    display: flex;
+}
+
+.header input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    color: var(--header-text);
+    background: #fff;
+    border: 1px solid var(--header-bg-soft);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    padding: 0.5rem 0.75rem;
+}
+
+.header input::placeholder {
+    color: var(--header-text-dim);
+}
+
+.header button {
+    font: inherit;
+    font-weight: 600;
+    color: var(--header-bg);
+    background: var(--header-accent);
+    border: 1px solid var(--header-accent);
+    border-radius: 0 4px 4px 0;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.header button:hover {
+    background: var(--header-accent-hover);
+    border-color: var(--header-accent-hover);
+}
+
+/* Acciones (cuenta y carrito) */
+.header > div {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Contador del carrito */
+.header a span {
+    display: inline-block;
+    min-width: 1.4rem;
+    padding: 0 0.4rem;
+    margin-left: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.4rem;
+    text-align: center;
+    color: var(--header-bg);
+    background: var(--header-accent);
+    border-radius: 999px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .header form {
+        order: 4;
+        flex-basis: 100%;
+        max-width: none;
+    }
+}
+
+/* Móvil */
+@media (max-width: 520px) {
+    .header {
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        gap: 0.75rem 1rem;
+    }
+
+    .header > a {
+        font-size: 1.2rem;
+    }
+
+    .header nav {
+        order: 3;
+        flex-basis: 100%;
+        overflow-x: auto;
+    }
+
+    .header nav ul {
+        gap: 1.25rem;
+    }
+
+    .header nav a {
+        white-space: nowrap;
+    }
+}

@@ -9,7 +9,7 @@ import Checkout from '../views/Checkout'
 import Profile from '../views/Profile'
 import NotFound from '../views/NotFound'
 
-function AppRouter() {
+export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
@@ -30,4 +30,3 @@ function AppRouter() {
   )
 }
 
-export default AppRouter
