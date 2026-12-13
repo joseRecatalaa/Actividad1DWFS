@@ -41,14 +41,14 @@ src/
 - [ ] Custom hook usado en algún componente
 - [ ] Mínimo 4 rutas con React Router
 - [ ] Landing
-- [ ] Login (sin registro) → redirige a perfil
+- [ x ] Login (sin registro) → redirige a perfil
 - [ ] Home con buscador (filtra por título) → click lleva al libro
 - [ ] Vista de libro con "Añadir al carrito" (solo aquí)
 - [ ] Carrito visible en Home y Libro (eliminar / checkout)
 - [ ] Checkout protegido: `window.alert` → vaciar carrito → redirigir a Home
 - [ ] Perfil protegido: datos + últimos 5 pedidos
 - [ ] Datos mock y estilos CSS generados con IA (documentar prompts)
-- [ ] Despliegue en Vercel
+- [ x ] Despliegue en Vercel
 
 ## Flujo de ramas
 

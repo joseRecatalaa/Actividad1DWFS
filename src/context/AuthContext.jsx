@@ -31,11 +31,11 @@ export function AuthProvider({ children }) {
 
       if (user) {
         setUser(user);
-        console.log("Login exitoso para:", user.user.displayName);
+        console.log("Login exitoso para:", user.nombre);
         setIsLoading(false);
         return { success: true };
       } else {
-        setError("Credenciales incorrectos");
+        setError("Credenciales incorrectas");
         setIsLoading(false);
         return { success: false };
       }
