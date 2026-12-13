@@ -1,4 +1,4 @@
-function SearchBar({ value, onChange }) {
+export default function SearchBar({ value, onChange }) {
   return (
     <input
       type="search"
@@ -9,4 +9,3 @@ function SearchBar({ value, onChange }) {
   )
 }
 
-export default SearchBar

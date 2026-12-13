@@ -1,4 +1,4 @@
-function Profile() {
+export default function Profile() {
   // TODO: datos del usuario + últimos 5 pedidos (OrderList)
   return (
     <section>
@@ -7,4 +7,3 @@ function Profile() {
   )
 }
 
-export default Profile

@@ -1,0 +1,218 @@
+.landing {
+    /* Paleta (idéntica a la de header y footer) */
+    --landing-bg: #1b2536;
+    --landing-bg-soft: #26334a;
+    --landing-border: #3a4a66;
+    --landing-text: #f7f1e6;
+    --landing-text-dim: #c9bfae;
+    --landing-accent: #c58a5b;
+    --landing-accent-hover: #d79d70;
+
+    background: var(--landing-bg);
+    color: var(--landing-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+
+.landing *,
+.landing *::before,
+.landing *::after {
+    box-sizing: border-box;
+}
+
+/* Cada sección ocupa todo el ancho; el contenido se centra a 1120px */
+.landing > section {
+    padding: 4.5rem max(1.5rem, calc((100% - 1120px) / 2));
+}
+
+/* Tipografía */
+.landing h1,
+.landing h2,
+.landing h3 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    color: var(--landing-text);
+}
+
+.landing h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 18ch;
+}
+
+.landing h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2rem;
+}
+
+.landing h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+}
+
+.landing p {
+    margin: 0 0 1rem;
+    color: var(--landing-text-dim);
+}
+
+/* Enlaces */
+.landing a {
+    color: var(--landing-text-dim);
+    text-underline-offset: 3px;
+}
+
+.landing a:hover {
+    color: var(--landing-text);
+}
+
+.landing a:focus-visible {
+    outline: 2px solid var(--landing-accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* 1. Hero */
+.landing > section:first-child {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.landing > section:first-child p {
+    font-size: 1.2rem;
+    max-width: 48ch;
+    margin-bottom: 2rem;
+}
+
+.landing > section:first-child div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Botón principal: texto oscuro sobre cuero, como en el header */
+.landing > section:first-child a,
+.landing > section:last-child a {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--landing-accent);
+    background: var(--landing-accent);
+    color: var(--landing-bg);
+}
+
+.landing > section:first-child a:hover,
+.landing > section:last-child a:hover {
+    background: var(--landing-accent-hover);
+    border-color: var(--landing-accent-hover);
+    color: var(--landing-bg);
+}
+
+/* Botón secundario (segundo enlace del hero) */
+.landing > section:first-child a + a {
+    background: transparent;
+    border-color: var(--landing-text-dim);
+    color: var(--landing-text);
+}
+
+.landing > section:first-child a + a:hover {
+    background: var(--landing-text);
+    border-color: var(--landing-text);
+    color: var(--landing-bg);
+}
+
+/* 2. Novedades: rejilla de tarjetas */
+.landing > section:nth-child(2) {
+    border-top: 1px solid var(--landing-bg-soft);
+}
+
+.landing > section:nth-child(2) > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.landing article {
+    background: var(--landing-bg-soft);
+    border: 1px solid var(--landing-border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.landing article:hover {
+    transform: translateY(-3px);
+    border-color: var(--landing-accent);
+}
+
+.landing article p {
+    margin-bottom: 1rem;
+}
+
+.landing article a {
+    color: var(--landing-accent);
+    font-weight: 600;
+}
+
+.landing article a:hover {
+    color: var(--landing-accent-hover);
+}
+
+/* 3. Ventajas: franja en el tono suave */
+.landing > section:nth-child(3) {
+    background: var(--landing-bg-soft);
+}
+
+.landing ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+}
+
+.landing li h3 {
+    border-top: 3px solid var(--landing-accent);
+    padding-top: 1rem;
+}
+
+.landing li p {
+    margin: 0;
+}
+
+/* 4. Llamada final */
+.landing > section:last-child {
+    text-align: center;
+    border-top: 1px solid var(--landing-bg-soft);
+}
+
+.landing > section:last-child h2 {
+    margin-bottom: 0.75rem;
+}
+
+.landing > section:last-child p {
+    margin-bottom: 2rem;
+}
+
+/* Móvil */
+@media (max-width: 520px) {
+    .landing > section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .landing > section:first-child {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .landing > section:first-child a {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}

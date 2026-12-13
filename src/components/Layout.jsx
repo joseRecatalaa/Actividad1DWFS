@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router-dom'
-import Header from './Header'
-import Footer from './Footer'
+import Header from "./Header/Header.jsx"
+import Footer from "./Footer/Footer.jsx"
 import Cart from './Cart'
 
-function Layout() {
+export default function Layout() {
   return (
     <>
       <Header />
@@ -12,9 +12,7 @@ function Layout() {
       </main>
       {/* TODO: mostrar el carrito solo en Home y BookDetail */}
       <Cart />
-      <Footer />
     </>
   )
 }
 
-export default Layout

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 // Importante: desde aquí NO se puede añadir al carrito (solo desde BookDetail)
-function BookCard({ book }) {
+export default function BookCard({ book }) {
   return (
     <Link to={`/books/${book.id}`}>
       <article>
@@ -11,4 +11,3 @@ function BookCard({ book }) {
   )
 }
 
-export default BookCard
