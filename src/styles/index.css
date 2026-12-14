@@ -1,4 +1,18 @@
-/* Estilos globales - TODO: generar con IA una línea visual coherente */
+/* Paleta y tipografías compartidas por toda la app */
+:root {
+  --color-bg: #1b2536;
+  --color-bg-soft: #26334a;
+  --color-border: #3a4a66;
+  --color-text: #f7f1e6;
+  --color-text-dim: #c9bfae;
+  --color-accent: #c58a5b;
+  --color-accent-hover: #d79d70;
+  --color-error: #e8806d;
+
+  --font-title: "Playfair Display", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -7,6 +21,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #1b2536;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
 }
