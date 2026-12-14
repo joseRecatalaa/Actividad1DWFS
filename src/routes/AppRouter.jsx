@@ -3,7 +3,7 @@ import Layout from '../components/Layout'
 import ProtectedRoute from '../components/ProtectedRoute'
 import Landing from "../views/Landing/Landing.jsx"
 import Login from "../views/Login/Login.jsx"
-import Home from '../views/Home'
+import Home from "../views/Home/Home.jsx";
 import BookDetail from '../views/BookDetail'
 import Checkout from '../views/Checkout'
 import Profile from '../views/Profile'
