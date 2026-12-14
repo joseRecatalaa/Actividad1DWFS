@@ -1,0 +1,38 @@
+.home {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.heading {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-title);
+  font-size: 2.2rem;
+}
+
+.status {
+  margin: 1rem 0 1.5rem;
+  color: var(--color-text-dim);
+}
+
+.more {
+  display: block;
+  margin: 2.5rem auto 0;
+  padding: 0.8rem 2rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--color-accent-hover);
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
