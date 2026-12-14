@@ -2,6 +2,8 @@ import {Link} from 'react-router-dom'
 import "./Landing.css"
 import {books} from "../../data/books.js"
 
+const novedades = [...books].sort((a,b) => b.anio - a.anio).at(1);
+
 export default function Landing() {
     return (
         <main className="landing">
@@ -11,13 +13,18 @@ export default function Landing() {
                 <p>Descubre más de {books.length} libros en papel y en digital.</p>
                 <p>TU ELIGES!!</p>
                 <p>Busca, selecciona y compra desde cualquier dispositivo y lugar.</p>
-                <Link to="/home">Ver catálogo</Link>
-                <Link to="/login">Iniciar Sesión</Link>
+                <div>
+                    <Link to="/home">Ver catálogo</Link>
+                    <Link to="/login">Iniciar Sesión</Link>
+                </div>
             </section>
             <section>
                 <h2>Novedades</h2>
                 <div>
-                    //libro
+                    <article key={novedades.id}>
+                        <h3>{novedades.titulo}</h3>
+                        <p>{novedades.autor}</p>
+                    </article>
                 </div>
             </section>
             <section>
