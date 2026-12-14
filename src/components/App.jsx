@@ -1,15 +1,15 @@
 import { AuthProvider } from "../context/AuthContext.jsx"
-import { CartProvider } from "../context/CartContext.jsx"
+import { CarritoProvider } from "../context/CarritoContext.jsx"
 import AppRouter from "../routes/AppRouter.jsx"
 import Footer from "./Footer/Footer.jsx";
 
 export default function App() {
   return (
     <AuthProvider>
-      <CartProvider>
+      <CarritoProvider>
         <AppRouter />
           <Footer />
-      </CartProvider>
+      </CarritoProvider>
     </AuthProvider>
   )
 }
