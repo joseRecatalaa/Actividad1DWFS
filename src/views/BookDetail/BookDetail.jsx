@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useBooks } from "../../hooks/useBooks.js";
-import { useCart } from "../../context/CartContext.jsx";
+import { useCarrito } from "../../context/CarritoContext.jsx";
 import { formatPrice } from "../../utils/formatPrice.js";
 import styles from "./BookDetail.module.css";
 
 function BookDetail() {
   const { bookId } = useParams();
   const { books, loading } = useBooks();
-  const { addToCart } = useCart();
+  const { addToCarrito } = useCarrito();
 
   // Cuando abrimos un libro se hace scroll hacia arriba
   useEffect(() => {
@@ -75,7 +75,7 @@ function BookDetail() {
             type="button"
             className={styles.add}
             disabled={isSoldOut}
-            onClick={() => addToCart(book)}
+            onClick={() => addToCarrito(book)}
           >
             {isSoldOut ? "Agotado" : "Añadir al carrito"}
           </button>

@@ -13,8 +13,8 @@ npm run dev
 
 ```
 src/
-├── components/   # Componentes reutilizables (Header, Footer, Layout, Cart, BookCard...)
-├── context/      # Contextos globales (AuthContext, CartContext) -> useContext
+├── components/   # Componentes reutilizables (Header, Footer, Layout, Carrito, BookCard...)
+├── context/      # Contextos globales (AuthContext, CarritoContext) -> useContext
 ├── data/         # Datos mock (libros, usuarios, pedidos) generados con IA
 ├── hooks/        # Custom hooks (useBooks)
 ├── routes/       # Definición de rutas (AppRouter)

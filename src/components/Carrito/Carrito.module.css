@@ -1,0 +1,90 @@
+/* Panel pegado a la derecha, a toda la altura */
+.carrito {
+  width: min(400px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  color: var(--color-text);
+  background: var(--color-bg-soft);
+  border: none;
+  border-left: 1px solid var(--color-border);
+  animation: slide-in 0.25s ease-out;
+}
+
+/* Fondo oscuro que tapa el resto de la página */
+.carrito::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrito {
+    animation: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header h2 {
+  margin: 0;
+  font-family: var(--font-title);
+}
+
+.close {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close:hover {
+  border-color: var(--color-accent);
+}
+
+.list {
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+}
+
+.checkout {
+  display: block;
+  padding: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 6px;
+}
+
+.checkout:hover {
+  background: var(--color-accent-hover);
+}
+
+.close:focus-visible,
+.checkout:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
