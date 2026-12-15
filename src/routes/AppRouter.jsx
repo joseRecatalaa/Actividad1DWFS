@@ -6,7 +6,7 @@ import Login from "../views/Login/Login.jsx"
 import Home from "../views/Home/Home.jsx";
 import BookDetail from "../views/BookDetail/BookDetail.jsx";
 import Checkout from '../views/Checkout'
-import Profile from '../views/Profile'
+import Profile from "../views/Profile/Profile.jsx"
 import NotFound from '../views/NotFound'
 
 export default function AppRouter() {
