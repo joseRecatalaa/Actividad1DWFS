@@ -12,10 +12,13 @@ const formatDate = (date) =>
     year: "numeric",
   });
 
+// Los pedidos solo guardan los datos básicos del libro; la portada la sacamos del catálogo
+const getPortada = (bookId) => books.find((b) => b.id === bookId)?.portada;
+
 // Recibe los pedidos del usuario autenticado y muestra solo los 5 más recientes
 export default function OrderList({ orders }) {
   const lastOrders = [...orders]
-    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .sort((a, b) => new Date(b.fecha) - new Date(a.fecha))
     .slice(0, MAX_ORDERS);
 
   if (lastOrders.length === 0) {
@@ -24,50 +27,69 @@ export default function OrderList({ orders }) {
 
   return (
     <ul className={styles.list}>
-      {lastOrders.map((order) => (
-        <li key={order.id} className={styles.order}>
-          <header className={styles.header}>
-            <div>
-              <p className={styles.id}>Pedido {order.id}</p>
-              <p className={styles.date}>{formatDate(order.date)}</p>
-            </div>
-            {order.estado && <span className={styles.estado}>{order.estado}</span>}
-          </header>
+      {lastOrders.map((order) => {
+        // El descuento del cupón no viene en los datos: es lo que falta para llegar al total
+        const descuento = order.subtotal + order.envio - order.total;
 
-          <ul className={styles.items}>
-            {order.items.map(({ bookId, quantity }) => {
-              const book = books.find((b) => b.id === bookId);
+        return (
+          <li key={order.id} className={styles.order}>
+            <header className={styles.header}>
+              <div>
+                <p className={styles.id}>Pedido #{String(order.id).padStart(4, "0")}</p>
+                <p className={styles.date}>{formatDate(order.fecha)}</p>
+              </div>
+              <span className={styles.envioTag}>{order.metodoEnvio}</span>
+            </header>
 
-              return (
-                <li key={bookId} className={styles.item}>
-                  {book ? (
-                    <>
+            <ul className={styles.items}>
+              {order.books.map((book) => {
+                const portada = getPortada(book.id);
+
+                return (
+                  <li key={book.id} className={styles.item}>
+                    {portada && (
                       <img
                         className={styles.cover}
-                        src={book.portada}
+                        src={portada}
                         alt=""
                         width="40"
                         height="60"
                         loading="lazy"
                       />
+                    )}
+                    <div className={styles.info}>
                       <Link to={`/books/${book.id}`} className={styles.title}>
                         {book.titulo}
                       </Link>
-                    </>
-                  ) : (
-                    <span className={styles.title}>Libro no disponible</span>
-                  )}
-                  <span className={styles.quantity}>× {quantity}</span>
-                </li>
-              );
-            })}
-          </ul>
+                      <p className={styles.author}>{book.autor}</p>
+                    </div>
+                    <span className={styles.quantity}>
+                      {book.cantidad} × {formatPrice(book.precio)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
 
-          <p className={styles.total}>
-            Total <strong>{formatPrice(order.total)}</strong>
-          </p>
-        </li>
-      ))}
+            <dl className={styles.summary}>
+              <dt>Subtotal</dt>
+              <dd>{formatPrice(order.subtotal)}</dd>
+              <dt>Envío</dt>
+              <dd>{order.envio === 0 ? "Gratis" : formatPrice(order.envio)}</dd>
+              {order.cuponDescuento && (
+                <>
+                  <dt>
+                    Cupón <span className={styles.cupon}>{order.cuponDescuento}</span>
+                  </dt>
+                  <dd>{descuento > 0.005 ? `−${formatPrice(descuento)}` : "Aplicado"}</dd>
+                </>
+              )}
+              <dt className={styles.total}>Total</dt>
+              <dd className={styles.total}>{formatPrice(order.total)}</dd>
+            </dl>
+          </li>
+        );
+      })}
     </ul>
   );
 }
