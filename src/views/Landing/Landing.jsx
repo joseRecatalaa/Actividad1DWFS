@@ -1,10 +1,21 @@
 import {Link} from 'react-router-dom'
 import "./Landing.css"
-import {books} from "../../data/books.js"
+import BookList from "../../components/BookList/BookList.jsx";
+import {useBooks} from "../../hooks/useBooks.js";
+import {useState} from "react";
 
-const novedades = [...books].sort((a,b) => b.anio - a.anio).at(1);
+const PAGE_SIZE = 8;
 
 export default function Landing() {
+    const [search, setSearch] = useState("");
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+    const { books, loading } = useBooks(search);
+
+    const handleSearch = (value) => {
+        setSearch(value);
+        setVisibleCount(PAGE_SIZE);
+    };
+
     return (
         <main className="landing">
             <section>
@@ -20,12 +31,7 @@ export default function Landing() {
             </section>
             <section>
                 <h2>Novedades</h2>
-                <div>
-                    <article key={novedades.id}>
-                        <h3>{novedades.titulo}</h3>
-                        <p>{novedades.autor}</p>
-                    </article>
-                </div>
+                <BookList books={books.slice(0, visibleCount)} />
             </section>
             <section>
                 <h2>Empieza a leer hoy</h2>
