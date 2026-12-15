@@ -1,0 +1,105 @@
+.list {
+  display: grid;
+  gap: 1rem;
+  max-width: 640px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tarjeta de cada pedido */
+.order {
+  padding: 1.25rem 1.5rem;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.id {
+  margin: 0;
+  font-weight: 600;
+}
+
+.date {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+}
+
+.estado {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-accent-hover);
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+}
+
+/* Libros del pedido */
+.items {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+}
+
+.cover {
+  flex-shrink: 0;
+  border-radius: 3px;
+  object-fit: cover;
+}
+
+.title {
+  flex: 1;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a.title:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+a.title:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.quantity {
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 0.75rem;
+  color: var(--color-text-dim);
+  border-top: 1px solid var(--color-border);
+}
+
+.total strong {
+  font-size: 1.1rem;
+  color: var(--color-accent-hover);
+}
+
+.empty {
+  color: var(--color-text-dim);
+}
