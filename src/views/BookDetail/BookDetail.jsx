@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useBooks } from "../../hooks/useBooks.js";
 import { useCarrito } from "../../context/CarritoContext.jsx";
 import { formatPrice } from "../../utils/formatPrice.js";
+import Stars from "../../components/Stars/Stars.jsx";
 import styles from "./BookDetail.module.css";
 
 function BookDetail() {
@@ -50,8 +51,10 @@ function BookDetail() {
         <div>
           <h1 className={styles.title}>{book.titulo}</h1>
           <p className={styles.author}>{book.autor}</p>
-          <p>
-            Valoración: {book.valoracion} de 5 ({book.resenas} reseñas)
+          <p className={styles.valoracion}>
+            <Stars value={book.valoracion} />
+            <span aria-hidden="true">{book.valoracion.toFixed(1)} </span>
+            ({book.resenas} reseñas)
           </p>
           <p className={styles.synopsis}>{book.sinopsis}</p>
 

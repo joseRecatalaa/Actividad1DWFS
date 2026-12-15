@@ -43,6 +43,26 @@
   margin: 0;
 }
 
+/* Contenedor de la portada: referencia para colocar la valoración encima */
+.imagen {
+  position: relative;
+}
+
+/* Valoración en la esquina superior derecha de la portada */
+.valoracion {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border-radius: 999px;
+}
+
 .title {
   margin: 0;
   font-family: var(--font-title);

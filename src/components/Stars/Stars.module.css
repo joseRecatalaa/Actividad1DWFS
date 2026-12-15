@@ -1,0 +1,18 @@
+.stars {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    color: var(--color-border); /* estrellas vacías */
+}
+
+/* Capa rellena: se superpone y se recorta con el ancho que da el componente */
+.fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--color-accent); /* estrellas rellenas */
+}
