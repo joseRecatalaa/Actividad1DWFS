@@ -35,7 +35,7 @@
   color: var(--color-text-dim);
 }
 
-.estado {
+.envioTag {
   padding: 0.2rem 0.7rem;
   font-size: 0.8rem;
   font-weight: 600;
@@ -65,20 +65,30 @@
   object-fit: cover;
 }
 
-.title {
+.info {
   flex: 1;
+  min-width: 0;
+}
+
+.title {
   color: var(--color-text);
   text-decoration: none;
 }
 
-a.title:hover {
+.title:hover {
   color: var(--color-accent-hover);
   text-decoration: underline;
 }
 
-a.title:focus-visible {
+.title:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.author {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
 }
 
 .quantity {
@@ -86,17 +96,42 @@ a.title:focus-visible {
   white-space: nowrap;
 }
 
-.total {
-  display: flex;
-  justify-content: space-between;
+/* Resumen de importes: concepto a la izquierda, cantidad a la derecha */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 1rem;
   margin: 0;
   padding-top: 0.75rem;
+  font-size: 0.95rem;
   color: var(--color-text-dim);
   border-top: 1px solid var(--color-border);
 }
 
-.total strong {
+.summary dt,
+.summary dd {
+  margin: 0;
+}
+
+.summary dd {
+  text-align: right;
+}
+
+.cupon {
+  padding: 0.05rem 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: 4px;
+}
+
+.summary .total {
+  margin-top: 0.35rem;
   font-size: 1.1rem;
+  font-weight: 700;
   color: var(--color-accent-hover);
 }
 

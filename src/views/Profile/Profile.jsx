@@ -9,7 +9,7 @@ export default function Profile() {
   const { user, logout } = useAuth();
 
   // Pedidos del usuario autenticado; OrderList se queda con los 5 más recientes
-  const userOrders = orders.filter((order) => order.userId === user.id);
+  const userOrders = orders.filter((order) => order.user.id === user.id);
 
   const { calle, cp, ciudad, pais } = user.direccion;
 
