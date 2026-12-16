@@ -13,9 +13,9 @@ export default function AppRouter() {
     return (
         <Routes>
             <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
 
             <Route element={<Layout />}>
+                <Route path="/login" element={<Login />} />
                 <Route path="/home" element={<Home />} />
                 <Route path="/books/:bookId" element={<BookDetail />} />
 

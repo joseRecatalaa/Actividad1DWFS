@@ -11,23 +11,65 @@
   background: var(--color-bg-soft);
   border: none;
   border-left: 1px solid var(--color-border);
-  animation: slide-in 0.25s ease-out;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
 }
 
 /* Fondo oscuro que tapa el resto de la página */
 .carrito::backdrop {
-  background: rgb(0 0 0 / 0.6);
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
 }
 
-@keyframes slide-in {
-  from {
+.carrito[open]::backdrop {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+@starting-style {
+  .carrito[open]::backdrop {
+    background-color: rgb(0 0 0 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carrito {
     transform: translateX(100%);
+  }
+
+  .carrito[open] {
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .carrito[open] {
+      transform: translateX(100%);
+    }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .carrito {
-    animation: none;
+    opacity: 0;
+    transition-duration: 0.1s;
+  }
+
+  .carrito[open] {
+    opacity: 1;
+  }
+
+  .carrito::backdrop {
+    transition-duration: 0.1s;
+  }
+
+  @starting-style {
+    .carrito[open] {
+      opacity: 0;
+    }
   }
 }
 

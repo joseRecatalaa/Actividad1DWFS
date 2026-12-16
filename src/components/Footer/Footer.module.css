@@ -6,8 +6,8 @@
     line-height: 1.6;
     margin-top: 0rem;
 
-    /* Contenido centrado al ancho máximo (--content-width) */
-    padding: 3rem max(1.5rem, calc((100% - var(--content-width)) / 2)) 0;
+    /* Contenido centrado al ancho máximo (--content-width), alineado con el padding interior de las vistas */
+    padding: 3rem max(1.5rem, calc((100% - var(--content-width)) / 2 + 1.5rem)) 0;
 
     display: grid;
     grid-template-columns: 1.6fr repeat(3, 1fr);
