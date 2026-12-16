@@ -2,7 +2,7 @@
 // Usuarios: 30 usuarios distintos — los 4 principales (id 1-4) tienen 6 pedidos cada uno (24) y otros 26 usuarios tienen 1 pedido
 // Libros por pedido: 18 pedidos de 1 solo libro y 32 pedidos de varios libros (2-5 libros distintos, todos con stock disponible)
 // Cupones: 29 sin cupón y 21 con cupón -> LECTOR5 (-5%: 7), RELATOS10 (-10%: 5), BIENVENIDA15 (-15%: 7), ENVIOGRATIS (envío 0 €: 2)
-// Métodos de envío: "Estándar" (21; 3.95 €, gratis >= 35 €), "Exprés" (9; 6.95 €), "Recogida en tienda" (8; 0 €), "Digital" (12; 0 €)
+// Métodos de envío: "Estándar" (21; 3.95 €, gratis >= 35 €), "Express" (9; 6.95 €), "Recogida en tienda" (8; 0 €), "Digital" (12; 0 €)
 export const orders = [
     {
         id: 1,
@@ -18,7 +18,7 @@ export const orders = [
                 id: 421,
                 titulo: "Sonetos del viento",
                 autor: "Inés Ortega Quintana",
-                formato: "físico",
+                formato: "Físico",
                 precio: 8.99,
                 cantidad: 1
             }
@@ -52,7 +52,7 @@ export const orders = [
                 id: 72,
                 titulo: "Javier Iglesias Tapia, memoria de una época",
                 autor: "Daniela Núñez Ibáñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 19.99,
                 cantidad: 1
             },
@@ -60,7 +60,7 @@ export const orders = [
                 id: 23,
                 titulo: "La huella rota",
                 autor: "Emilio Fuentes Lozano",
-                formato: "físico",
+                formato: "Físico",
                 precio: 26.9,
                 cantidad: 1
             },
@@ -68,7 +68,7 @@ export const orders = [
                 id: 137,
                 titulo: "La colonia de Próxima",
                 autor: "Rocío Tapia Olmedo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.7,
                 cantidad: 1
             }
@@ -102,7 +102,7 @@ export const orders = [
                 id: 460,
                 titulo: "El hospital de los ahogados",
                 autor: "Rafael Cabrera Herrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.5,
                 cantidad: 2
             }
@@ -136,7 +136,7 @@ export const orders = [
                 id: 193,
                 titulo: "Marcos Valverde Martín: entre dos mundos",
                 autor: "Nuria Valverde Cortés",
-                formato: "físico",
+                formato: "Físico",
                 precio: 21.99,
                 cantidad: 1
             },
@@ -144,7 +144,7 @@ export const orders = [
                 id: 146,
                 titulo: "El cronista del Mediterráneo",
                 autor: "Emilio Tapia Salinas",
-                formato: "físico",
+                formato: "Físico",
                 precio: 15.95,
                 cantidad: 1
             }
@@ -178,7 +178,7 @@ export const orders = [
                 id: 26,
                 titulo: "La torre legendaria",
                 autor: "Inés Robles Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.9,
                 cantidad: 1
             },
@@ -186,7 +186,7 @@ export const orders = [
                 id: 46,
                 titulo: "Por qué importa la ciudad",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 14.5,
                 cantidad: 2
             }
@@ -220,7 +220,7 @@ export const orders = [
                 id: 437,
                 titulo: "La jirafa que cambiaba de color",
                 autor: "Lucía Robles Fuentes",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.3,
                 cantidad: 1
             },
@@ -228,7 +228,7 @@ export const orders = [
                 id: 145,
                 titulo: "La habitación helada",
                 autor: "Irene Núñez Herrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.75,
                 cantidad: 1
             },
@@ -236,7 +236,7 @@ export const orders = [
                 id: 396,
                 titulo: "La puerta cerrada de los susurros",
                 autor: "Rafael Cabrera Herrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.9,
                 cantidad: 1
             },
@@ -244,7 +244,7 @@ export const orders = [
                 id: 218,
                 titulo: "La promesa improbable",
                 autor: "Irene Lozano Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 19.95,
                 cantidad: 1
             }
@@ -278,7 +278,7 @@ export const orders = [
                 id: 284,
                 titulo: "La luciérnaga que coleccionaba estrellas",
                 autor: "Marcos Aguilar Núñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.95,
                 cantidad: 1
             },
@@ -286,7 +286,7 @@ export const orders = [
                 id: 8,
                 titulo: "La casa dulce",
                 autor: "Irene Lozano Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.5,
                 cantidad: 1
             }
@@ -320,7 +320,7 @@ export const orders = [
                 id: 108,
                 titulo: "La torre sagrada",
                 autor: "Sergio Núñez Olmedo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.9,
                 cantidad: 3
             },
@@ -328,7 +328,7 @@ export const orders = [
                 id: 416,
                 titulo: "Fragmentos del viento",
                 autor: "Fernando Robles Bravo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.9,
                 cantidad: 2
             },
@@ -336,7 +336,7 @@ export const orders = [
                 id: 167,
                 titulo: "La niebla negra",
                 autor: "Sofía Arce Beltrán",
-                formato: "físico",
+                formato: "Físico",
                 precio: 14.5,
                 cantidad: 1
             }
@@ -370,7 +370,7 @@ export const orders = [
                 id: 392,
                 titulo: "La espada de la peste",
                 autor: "Paula Núñez Zamora",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.99,
                 cantidad: 1
             },
@@ -378,7 +378,7 @@ export const orders = [
                 id: 81,
                 titulo: "Breve historia de la duda",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 15.95,
                 cantidad: 1
             },
@@ -386,7 +386,7 @@ export const orders = [
                 id: 382,
                 titulo: "Ensayo sobre la incertidumbre",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.19,
                 cantidad: 1
             },
@@ -394,7 +394,7 @@ export const orders = [
                 id: 336,
                 titulo: "El bosque maldito",
                 autor: "Carmen Soler Guerrero",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.95,
                 cantidad: 1
             },
@@ -402,7 +402,7 @@ export const orders = [
                 id: 232,
                 titulo: "El oso que encontró un mapa",
                 autor: "Adriana Iglesias Fuentes",
-                formato: "físico",
+                formato: "Físico",
                 precio: 8.99,
                 cantidad: 1
             }
@@ -436,7 +436,7 @@ export const orders = [
                 id: 73,
                 titulo: "Nuria Uribe Uribe, memoria de una época",
                 autor: "Alba Iglesias Valverde",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.3,
                 cantidad: 1
             },
@@ -444,7 +444,7 @@ export const orders = [
                 id: 133,
                 titulo: "El castillo perdido",
                 autor: "Adriana Cabrera Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.5,
                 cantidad: 1
             },
@@ -452,7 +452,7 @@ export const orders = [
                 id: 69,
                 titulo: "Versos del mar",
                 autor: "Paula Valverde Uribe",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.95,
                 cantidad: 1
             },
@@ -460,7 +460,7 @@ export const orders = [
                 id: 104,
                 titulo: "Elogio del trabajo",
                 autor: "Íñigo Cortés Ibáñez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.9,
                 cantidad: 1
             },
@@ -468,7 +468,7 @@ export const orders = [
                 id: 297,
                 titulo: "La trampa oculta de las tres de la madrugada",
                 autor: "Paula Ibáñez Ferrer",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.55,
                 cantidad: 1
             }
@@ -502,7 +502,7 @@ export const orders = [
                 id: 113,
                 titulo: "El estandarte de las Indias",
                 autor: "Diego Cortés Domínguez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.59,
                 cantidad: 1
             }
@@ -536,7 +536,7 @@ export const orders = [
                 id: 77,
                 titulo: "La máquina del último sol",
                 autor: "Emilio Escobar Cabrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.99,
                 cantidad: 3
             },
@@ -544,7 +544,7 @@ export const orders = [
                 id: 460,
                 titulo: "El hospital de los ahogados",
                 autor: "Rafael Cabrera Herrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.5,
                 cantidad: 1
             },
@@ -552,7 +552,7 @@ export const orders = [
                 id: 407,
                 titulo: "Lecciones sobre la duda",
                 autor: "Mateo Esteban Soler",
-                formato: "digital",
+                formato: "Digital",
                 precio: 12.3,
                 cantidad: 1
             },
@@ -560,7 +560,7 @@ export const orders = [
                 id: 295,
                 titulo: "La galaxia sintética",
                 autor: "Rocío Tapia Olmedo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.95,
                 cantidad: 1
             },
@@ -568,7 +568,7 @@ export const orders = [
                 id: 296,
                 titulo: "La espada perdida de Eldoria",
                 autor: "Ernesto Núñez Tapia",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.1,
                 cantidad: 1
             }
@@ -602,7 +602,7 @@ export const orders = [
                 id: 79,
                 titulo: "Una filosofía de la atención",
                 autor: "Paula Lozano Bravo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 20.95,
                 cantidad: 1
             }
@@ -617,7 +617,7 @@ export const orders = [
             cp: "28013",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 20.95,
         envio: 6.95,
         total: 27.9
@@ -636,7 +636,7 @@ export const orders = [
                 id: 403,
                 titulo: "La campana de la Reconquista",
                 autor: "Adriana Uribe Esteban",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.39,
                 cantidad: 1
             },
@@ -644,7 +644,7 @@ export const orders = [
                 id: 353,
                 titulo: "El bosque muerto",
                 autor: "Sofía Arce Beltrán",
-                formato: "físico",
+                formato: "Físico",
                 precio: 25.5,
                 cantidad: 1
             },
@@ -652,7 +652,7 @@ export const orders = [
                 id: 55,
                 titulo: "La galaxia del vacío",
                 autor: "Emilio Escobar Cabrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 26.9,
                 cantidad: 1
             }
@@ -686,7 +686,7 @@ export const orders = [
                 id: 122,
                 titulo: "La trampa inocente del muelle",
                 autor: "Lucía Valverde Cabrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.95,
                 cantidad: 1
             }
@@ -720,7 +720,7 @@ export const orders = [
                 id: 200,
                 titulo: "Elogio de la amistad",
                 autor: "Tomás Jiménez Domínguez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.99,
                 cantidad: 1
             },
@@ -728,7 +728,7 @@ export const orders = [
                 id: 458,
                 titulo: "Geografía de las horas",
                 autor: "Fernando Robles Bravo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.5,
                 cantidad: 2
             },
@@ -736,7 +736,7 @@ export const orders = [
                 id: 73,
                 titulo: "Nuria Uribe Uribe, memoria de una época",
                 autor: "Alba Iglesias Valverde",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.3,
                 cantidad: 1
             },
@@ -744,7 +744,7 @@ export const orders = [
                 id: 385,
                 titulo: "El pueblo de los espejos",
                 autor: "Tomás Ferrer Beltrán",
-                formato: "físico",
+                formato: "Físico",
                 precio: 9.99,
                 cantidad: 3
             }
@@ -778,7 +778,7 @@ export const orders = [
                 id: 102,
                 titulo: "El pueblo del olvido",
                 autor: "Daniel Jiménez Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.95,
                 cantidad: 2
             },
@@ -786,7 +786,7 @@ export const orders = [
                 id: 141,
                 titulo: "La reina antigua",
                 autor: "Rocío Domínguez Delgado",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.9,
                 cantidad: 1
             },
@@ -794,7 +794,7 @@ export const orders = [
                 id: 38,
                 titulo: "La ballena que aprendió a volar",
                 autor: "Emilio Soler Marín",
-                formato: "físico",
+                formato: "Físico",
                 precio: 9.9,
                 cantidad: 2
             },
@@ -802,7 +802,7 @@ export const orders = [
                 id: 370,
                 titulo: "El oso que hacía magia con la lluvia",
                 autor: "Julia Robles Herrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.9,
                 cantidad: 1
             },
@@ -810,7 +810,7 @@ export const orders = [
                 id: 61,
                 titulo: "Versos de las horas",
                 autor: "Fernando Robles Bravo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 15.5,
                 cantidad: 1
             }
@@ -844,7 +844,7 @@ export const orders = [
                 id: 181,
                 titulo: "La habitación cerrada",
                 autor: "Rubén Gallardo Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.1,
                 cantidad: 1
             },
@@ -852,7 +852,7 @@ export const orders = [
                 id: 451,
                 titulo: "Sonetos de la sal",
                 autor: "Teresa Iglesias Campos",
-                formato: "físico",
+                formato: "Físico",
                 precio: 17.9,
                 cantidad: 1
             },
@@ -860,7 +860,7 @@ export const orders = [
                 id: 1,
                 titulo: "El algoritmo del año 3000",
                 autor: "Daniela Domínguez Olmedo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 26.9,
                 cantidad: 1
             },
@@ -868,7 +868,7 @@ export const orders = [
                 id: 415,
                 titulo: "Elogio de la atención",
                 autor: "Álvaro Arce Montero",
-                formato: "físico",
+                formato: "Físico",
                 precio: 23.95,
                 cantidad: 1
             }
@@ -902,7 +902,7 @@ export const orders = [
                 id: 423,
                 titulo: "El hospital del lago negro",
                 autor: "Rocío Navarro Martín",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.5,
                 cantidad: 1
             }
@@ -936,7 +936,7 @@ export const orders = [
                 id: 450,
                 titulo: "La memoria errante",
                 autor: "Daniela Domínguez Olmedo",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.5,
                 cantidad: 1
             },
@@ -944,7 +944,7 @@ export const orders = [
                 id: 483,
                 titulo: "La herencia de la peste",
                 autor: "Diego Cortés Domínguez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 17.9,
                 cantidad: 1
             },
@@ -952,7 +952,7 @@ export const orders = [
                 id: 60,
                 titulo: "La máquina apagada del año 3000",
                 autor: "Laura Montero Herrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 19.99,
                 cantidad: 3
             },
@@ -960,7 +960,7 @@ export const orders = [
                 id: 49,
                 titulo: "El espejo muerto",
                 autor: "Rocío Tapia Ortega",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.5,
                 cantidad: 1
             }
@@ -994,7 +994,7 @@ export const orders = [
                 id: 10,
                 titulo: "Lorenzo Cortés Ortega: entre dos mundos",
                 autor: "Mateo Herrera Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.1,
                 cantidad: 1
             },
@@ -1002,7 +1002,7 @@ export const orders = [
                 id: 294,
                 titulo: "Memoria de la lluvia",
                 autor: "Paula Valverde Uribe",
-                formato: "digital",
+                formato: "Digital",
                 precio: 11.15,
                 cantidad: 1
             },
@@ -1010,7 +1010,7 @@ export const orders = [
                 id: 284,
                 titulo: "La luciérnaga que coleccionaba estrellas",
                 autor: "Marcos Aguilar Núñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.95,
                 cantidad: 2
             }
@@ -1025,7 +1025,7 @@ export const orders = [
             cp: "31001",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 49.15,
         envio: 6.95,
         total: 56.1
@@ -1044,7 +1044,7 @@ export const orders = [
                 id: 364,
                 titulo: "El castillo herido del Mediterráneo",
                 autor: "Diego Cortés Domínguez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 16.59,
                 cantidad: 1
             },
@@ -1052,7 +1052,7 @@ export const orders = [
                 id: 181,
                 titulo: "La habitación cerrada",
                 autor: "Rubén Gallardo Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.1,
                 cantidad: 1
             },
@@ -1060,7 +1060,7 @@ export const orders = [
                 id: 405,
                 titulo: "El guardián olvidado",
                 autor: "Carmen Soler Guerrero",
-                formato: "digital",
+                formato: "Digital",
                 precio: 10.5,
                 cantidad: 1
             },
@@ -1068,7 +1068,7 @@ export const orders = [
                 id: 459,
                 titulo: "El hechicero roto",
                 autor: "Laura Quintana Esteban",
-                formato: "digital",
+                formato: "Digital",
                 precio: 12.39,
                 cantidad: 1
             },
@@ -1076,7 +1076,7 @@ export const orders = [
                 id: 93,
                 titulo: "El archivo artificial del último sol",
                 autor: "Emilio Escobar Cabrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 16.55,
                 cantidad: 1
             }
@@ -1110,7 +1110,7 @@ export const orders = [
                 id: 149,
                 titulo: "La bruja rota",
                 autor: "Mateo Arce Navarro",
-                formato: "digital",
+                formato: "Digital",
                 precio: 12.3,
                 cantidad: 1
             }
@@ -1144,7 +1144,7 @@ export const orders = [
                 id: 175,
                 titulo: "El archivo errante",
                 autor: "Elena Marín Ortega",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.35,
                 cantidad: 1
             }
@@ -1178,7 +1178,7 @@ export const orders = [
                 id: 210,
                 titulo: "Geografía de las palabras",
                 autor: "Andrés Ferrer Campos",
-                formato: "digital",
+                formato: "Digital",
                 precio: 10.55,
                 cantidad: 1
             },
@@ -1186,7 +1186,7 @@ export const orders = [
                 id: 363,
                 titulo: "El expediente del muelle",
                 autor: "Sergio Lozano Salinas",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.95,
                 cantidad: 1
             }
@@ -1220,7 +1220,7 @@ export const orders = [
                 id: 133,
                 titulo: "El castillo perdido",
                 autor: "Adriana Cabrera Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 11.5,
                 cantidad: 1
             },
@@ -1228,7 +1228,7 @@ export const orders = [
                 id: 334,
                 titulo: "La corona eterna",
                 autor: "Laura Quintana Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.5,
                 cantidad: 3
             },
@@ -1236,7 +1236,7 @@ export const orders = [
                 id: 332,
                 titulo: "La bruja de cristal",
                 autor: "Mateo Arce Navarro",
-                formato: "digital",
+                formato: "Digital",
                 precio: 16.1,
                 cantidad: 1
             },
@@ -1244,7 +1244,7 @@ export const orders = [
                 id: 374,
                 titulo: "La sombra de cristal",
                 autor: "Ernesto Valverde Delgado",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.55,
                 cantidad: 1
             },
@@ -1252,7 +1252,7 @@ export const orders = [
                 id: 116,
                 titulo: "El veredicto roto",
                 autor: "Sergio Lozano Salinas",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.95,
                 cantidad: 1
             }
@@ -1267,7 +1267,7 @@ export const orders = [
             cp: "28013",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 86.6,
         envio: 6.95,
         total: 93.55
@@ -1286,7 +1286,7 @@ export const orders = [
                 id: 243,
                 titulo: "Versos del viento",
                 autor: "Ramón Núñez Navarro",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.3,
                 cantidad: 1
             },
@@ -1294,7 +1294,7 @@ export const orders = [
                 id: 492,
                 titulo: "El visitante abandonado",
                 autor: "Rocío Navarro Martín",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.95,
                 cantidad: 1
             },
@@ -1302,7 +1302,7 @@ export const orders = [
                 id: 406,
                 titulo: "La nube que se fue de vacaciones",
                 autor: "Mateo Guerrero Campos",
-                formato: "físico",
+                formato: "Físico",
                 precio: 12.5,
                 cantidad: 1
             }
@@ -1336,7 +1336,7 @@ export const orders = [
                 id: 90,
                 titulo: "La espada antigua",
                 autor: "Adriana Cabrera Ortega",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.99,
                 cantidad: 1
             }
@@ -1370,7 +1370,7 @@ export const orders = [
                 id: 411,
                 titulo: "El dragón que no quería dormir",
                 autor: "Adriana Iglesias Fuentes",
-                formato: "físico",
+                formato: "Físico",
                 precio: 14.99,
                 cantidad: 1
             },
@@ -1378,7 +1378,7 @@ export const orders = [
                 id: 367,
                 titulo: "La nube que hacía magia con la lluvia",
                 autor: "Adriana Iglesias Fuentes",
-                formato: "físico",
+                formato: "Físico",
                 precio: 6.99,
                 cantidad: 2
             },
@@ -1386,7 +1386,7 @@ export const orders = [
                 id: 220,
                 titulo: "Contra la amistad",
                 autor: "Álvaro Arce Montero",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.5,
                 cantidad: 3
             },
@@ -1394,7 +1394,7 @@ export const orders = [
                 id: 342,
                 titulo: "Geografía de la casa vacía",
                 autor: "Gonzalo Cabrera Lozano",
-                formato: "digital",
+                formato: "Digital",
                 precio: 11.1,
                 cantidad: 1
             },
@@ -1402,7 +1402,7 @@ export const orders = [
                 id: 301,
                 titulo: "La civilización infinita",
                 autor: "Laura Montero Herrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.39,
                 cantidad: 1
             }
@@ -1436,7 +1436,7 @@ export const orders = [
                 id: 467,
                 titulo: "Ensayo sobre el tiempo libre",
                 autor: "Andrés Quintana Escobar",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.55,
                 cantidad: 1
             },
@@ -1444,7 +1444,7 @@ export const orders = [
                 id: 99,
                 titulo: "Geografía de la luz de abril",
                 autor: "Gonzalo Cabrera Lozano",
-                formato: "físico",
+                formato: "Físico",
                 precio: 8.5,
                 cantidad: 1
             }
@@ -1478,7 +1478,7 @@ export const orders = [
                 id: 478,
                 titulo: "El oráculo olvidado del norte",
                 autor: "Javier Valverde Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 25.99,
                 cantidad: 1
             },
@@ -1486,7 +1486,7 @@ export const orders = [
                 id: 119,
                 titulo: "El androide helado",
                 autor: "Tomás Valverde Montero",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.95,
                 cantidad: 3
             },
@@ -1494,7 +1494,7 @@ export const orders = [
                 id: 474,
                 titulo: "La ventana perfecta",
                 autor: "Lucía Rojas Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 14.9,
                 cantidad: 1
             },
@@ -1502,7 +1502,7 @@ export const orders = [
                 id: 409,
                 titulo: "Elogio del error",
                 autor: "Javier Delgado Tapia",
-                formato: "físico",
+                formato: "Físico",
                 precio: 21.5,
                 cantidad: 3
             },
@@ -1510,7 +1510,7 @@ export const orders = [
                 id: 197,
                 titulo: "Lecciones sobre la soledad",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 6.5,
                 cantidad: 1
             }
@@ -1544,7 +1544,7 @@ export const orders = [
                 id: 329,
                 titulo: "El testigo de la frontera",
                 autor: "Sergio Lozano Salinas",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.95,
                 cantidad: 1
             },
@@ -1552,7 +1552,7 @@ export const orders = [
                 id: 22,
                 titulo: "La espada de los Austrias",
                 autor: "Inés Medina Arce",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.99,
                 cantidad: 1
             },
@@ -1560,7 +1560,7 @@ export const orders = [
                 id: 145,
                 titulo: "La habitación helada",
                 autor: "Irene Núñez Herrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.75,
                 cantidad: 1
             },
@@ -1568,7 +1568,7 @@ export const orders = [
                 id: 312,
                 titulo: "La casa eterna",
                 autor: "Lucía Rojas Esteban",
-                formato: "digital",
+                formato: "Digital",
                 precio: 12.5,
                 cantidad: 1
             }
@@ -1602,7 +1602,7 @@ export const orders = [
                 id: 217,
                 titulo: "La máquina helada de Ganímedes",
                 autor: "Rocío Tapia Olmedo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 16.55,
                 cantidad: 1
             },
@@ -1610,7 +1610,7 @@ export const orders = [
                 id: 353,
                 titulo: "El bosque muerto",
                 autor: "Sofía Arce Beltrán",
-                formato: "físico",
+                formato: "Físico",
                 precio: 25.5,
                 cantidad: 1
             },
@@ -1618,7 +1618,7 @@ export const orders = [
                 id: 87,
                 titulo: "La playa perfecta en Venecia",
                 autor: "Irene Lozano Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 23.99,
                 cantidad: 1
             }
@@ -1652,7 +1652,7 @@ export const orders = [
                 id: 211,
                 titulo: "El puente del Camino de Santiago",
                 autor: "Inés Medina Arce",
-                formato: "físico",
+                formato: "Físico",
                 precio: 14.95,
                 cantidad: 2
             }
@@ -1686,7 +1686,7 @@ export const orders = [
                 id: 243,
                 titulo: "Versos del viento",
                 autor: "Ramón Núñez Navarro",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.3,
                 cantidad: 1
             }
@@ -1720,7 +1720,7 @@ export const orders = [
                 id: 109,
                 titulo: "La carta en la costa",
                 autor: "Lucía Rojas Esteban",
-                formato: "digital",
+                formato: "Digital",
                 precio: 13.7,
                 cantidad: 1
             },
@@ -1728,7 +1728,7 @@ export const orders = [
                 id: 26,
                 titulo: "La torre legendaria",
                 autor: "Inés Robles Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.9,
                 cantidad: 1
             }
@@ -1762,7 +1762,7 @@ export const orders = [
                 id: 15,
                 titulo: "La espada oculta de Granada",
                 autor: "Adriana Cabrera Ortega",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.15,
                 cantidad: 1
             },
@@ -1770,7 +1770,7 @@ export const orders = [
                 id: 258,
                 titulo: "El sótano vacío",
                 autor: "Rubén Gallardo Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.99,
                 cantidad: 1
             }
@@ -1804,7 +1804,7 @@ export const orders = [
                 id: 274,
                 titulo: "La mansión de los espejos",
                 autor: "Rubén Gallardo Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 10.59,
                 cantidad: 1
             },
@@ -1812,7 +1812,7 @@ export const orders = [
                 id: 382,
                 titulo: "Ensayo sobre la incertidumbre",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.19,
                 cantidad: 1
             }
@@ -1846,7 +1846,7 @@ export const orders = [
                 id: 427,
                 titulo: "El reino dormido",
                 autor: "Inés Robles Ortega",
-                formato: "físico",
+                formato: "Físico",
                 precio: 18.99,
                 cantidad: 1
             },
@@ -1854,7 +1854,7 @@ export const orders = [
                 id: 150,
                 titulo: "El dragón que perdió su sombra",
                 autor: "Mateo Guerrero Campos",
-                formato: "digital",
+                formato: "Digital",
                 precio: 5.75,
                 cantidad: 1
             },
@@ -1862,7 +1862,7 @@ export const orders = [
                 id: 362,
                 titulo: "La huella de la frontera",
                 autor: "Lucía Valverde Cabrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 17.5,
                 cantidad: 1
             },
@@ -1870,7 +1870,7 @@ export const orders = [
                 id: 324,
                 titulo: "El abrazo secreto",
                 autor: "Andrés Ferrer Vidal",
-                formato: "digital",
+                formato: "Digital",
                 precio: 9.5,
                 cantidad: 1
             }
@@ -1885,7 +1885,7 @@ export const orders = [
             cp: "34001",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 51.74,
         envio: 6.95,
         total: 58.69
@@ -1904,7 +1904,7 @@ export const orders = [
                 id: 205,
                 titulo: "El cronista herido",
                 autor: "Lucía Olmedo Valverde",
-                formato: "físico",
+                formato: "Físico",
                 precio: 18.9,
                 cantidad: 1
             }
@@ -1919,7 +1919,7 @@ export const orders = [
             cp: "41004",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 18.9,
         envio: 6.95,
         total: 25.85
@@ -1938,7 +1938,7 @@ export const orders = [
                 id: 419,
                 titulo: "El zorro que se fue de vacaciones",
                 autor: "Irene Medina Iglesias",
-                formato: "físico",
+                formato: "Físico",
                 precio: 12.99,
                 cantidad: 2
             }
@@ -1972,7 +1972,7 @@ export const orders = [
                 id: 85,
                 titulo: "Beatriz Aguilar Olmedo: una vida",
                 autor: "Alba Iglesias Valverde",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.9,
                 cantidad: 1
             }
@@ -2006,7 +2006,7 @@ export const orders = [
                 id: 186,
                 titulo: "El huésped vacío de los ahogados",
                 autor: "Rafael Cabrera Herrera",
-                formato: "digital",
+                formato: "Digital",
                 precio: 7.1,
                 cantidad: 1
             },
@@ -2014,7 +2014,7 @@ export const orders = [
                 id: 247,
                 titulo: "La corona olvidada",
                 autor: "Rocío Domínguez Delgado",
-                formato: "físico",
+                formato: "Físico",
                 precio: 23.99,
                 cantidad: 2
             },
@@ -2022,7 +2022,7 @@ export const orders = [
                 id: 491,
                 titulo: "El cuervo eterno",
                 autor: "Laura Quintana Esteban",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.1,
                 cantidad: 1
             },
@@ -2030,7 +2030,7 @@ export const orders = [
                 id: 161,
                 titulo: "El planeta helado",
                 autor: "Elena Guerrero Fuentes",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.95,
                 cantidad: 1
             }
@@ -2064,7 +2064,7 @@ export const orders = [
                 id: 378,
                 titulo: "Ensayo sobre el trabajo",
                 autor: "Íñigo Cortés Ibáñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.9,
                 cantidad: 1
             },
@@ -2072,7 +2072,7 @@ export const orders = [
                 id: 140,
                 titulo: "Rafael Martín Núñez: entre dos mundos",
                 autor: "Hugo Rojas Delgado",
-                formato: "físico",
+                formato: "Físico",
                 precio: 21.9,
                 cantidad: 1
             },
@@ -2080,7 +2080,7 @@ export const orders = [
                 id: 190,
                 titulo: "El androide errante",
                 autor: "Elena Guerrero Fuentes",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.79,
                 cantidad: 1
             },
@@ -2088,7 +2088,7 @@ export const orders = [
                 id: 352,
                 titulo: "La luciérnaga que encontró un mapa",
                 autor: "Lucía Robles Fuentes",
-                formato: "físico",
+                formato: "Físico",
                 precio: 6.99,
                 cantidad: 3
             },
@@ -2096,7 +2096,7 @@ export const orders = [
                 id: 344,
                 titulo: "La espada herida",
                 autor: "Carmen Cabrera Beltrán",
-                formato: "físico",
+                formato: "Físico",
                 precio: 9.95,
                 cantidad: 1
             }
@@ -2111,7 +2111,7 @@ export const orders = [
             cp: "47006",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 81.51,
         envio: 6.95,
         total: 88.46
@@ -2130,7 +2130,7 @@ export const orders = [
                 id: 470,
                 titulo: "Elogio de la belleza",
                 autor: "Tomás Jiménez Domínguez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 24.99,
                 cantidad: 1
             }
@@ -2164,7 +2164,7 @@ export const orders = [
                 id: 296,
                 titulo: "La espada perdida de Eldoria",
                 autor: "Ernesto Núñez Tapia",
-                formato: "digital",
+                formato: "Digital",
                 precio: 14.1,
                 cantidad: 1
             }
@@ -2198,7 +2198,7 @@ export const orders = [
                 id: 234,
                 titulo: "La boda entre libros",
                 autor: "Ernesto Cortés Arce",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.95,
                 cantidad: 1
             }
@@ -2232,7 +2232,7 @@ export const orders = [
                 id: 469,
                 titulo: "La frecuencia olvidada",
                 autor: "Tomás Valverde Montero",
-                formato: "físico",
+                formato: "Físico",
                 precio: 10.9,
                 cantidad: 1
             }
@@ -2247,7 +2247,7 @@ export const orders = [
             cp: "14008",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 10.9,
         envio: 6.95,
         total: 17.85
@@ -2266,7 +2266,7 @@ export const orders = [
                 id: 287,
                 titulo: "La órbita errante",
                 autor: "Emilio Escobar Cabrera",
-                formato: "físico",
+                formato: "Físico",
                 precio: 16.5,
                 cantidad: 1
             },
@@ -2274,7 +2274,7 @@ export const orders = [
                 id: 66,
                 titulo: "El pingüino que coleccionaba estrellas",
                 autor: "Adriana Iglesias Fuentes",
-                formato: "físico",
+                formato: "Físico",
                 precio: 8.99,
                 cantidad: 1
             }
@@ -2289,7 +2289,7 @@ export const orders = [
             cp: "08008",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 25.49,
         envio: 6.95,
         total: 32.44
@@ -2308,7 +2308,7 @@ export const orders = [
                 id: 308,
                 titulo: "Vida de Andrés Navarro Jiménez",
                 autor: "Javier Robles Vidal",
-                formato: "digital",
+                formato: "Digital",
                 precio: 8.15,
                 cantidad: 1
             },
@@ -2316,7 +2316,7 @@ export const orders = [
                 id: 71,
                 titulo: "Breve historia de la curiosidad",
                 autor: "Teresa Cortés Ibáñez",
-                formato: "físico",
+                formato: "Físico",
                 precio: 22.95,
                 cantidad: 1
             },
@@ -2324,7 +2324,7 @@ export const orders = [
                 id: 18,
                 titulo: "El bastón de la luna roja",
                 autor: "Laura Quintana Esteban",
-                formato: "físico",
+                formato: "Físico",
                 precio: 13.9,
                 cantidad: 1
             },
@@ -2332,7 +2332,7 @@ export const orders = [
                 id: 258,
                 titulo: "El sótano vacío",
                 autor: "Rubén Gallardo Gallardo",
-                formato: "digital",
+                formato: "Digital",
                 precio: 15.99,
                 cantidad: 1
             }
@@ -2347,7 +2347,7 @@ export const orders = [
             cp: "28006",
             pais: "España"
         },
-        metodoEnvio: "Exprés",
+        metodoEnvio: "Express",
         subtotal: 60.99,
         envio: 6.95,
         total: 67.94
