@@ -26,7 +26,13 @@ export default function Home() {
         {loading ? "Cargando..." : `Libros encontrados: ${books.length}`}
       </p>
 
-      <BookList books={books.slice(0, visibleCount)} />
+      {!loading && books.length === 0 ? (
+        <p className={styles.empty}>
+          No hay libros cuyo título contenga «{search.trim()}».
+        </p>
+      ) : (
+        <BookList books={books.slice(0, visibleCount)} />
+      )}
 
       {visibleCount < books.length && (
         <button

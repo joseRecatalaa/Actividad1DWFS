@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, startTransition, useContext, useEffect, useRef, useState } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { users } from "../data/users.js";
 import { useNavigate } from "react-router-dom";
@@ -64,8 +64,13 @@ export function AuthProvider({ children }) {
         setError("");
         logoutTimerRef.current = setTimeout(() => {
             logoutTimerRef.current = null;
-            setUser(null);
-            navigate("/");
+            // React Router aplica navigate() como transición. Si setUser(null) va por
+            // separado, se pinta antes y ProtectedRoute manda al usuario a /login.
+            // Dentro de la misma transición, ambos cambios se aplican a la vez.
+            startTransition(() => {
+                setUser(null);
+                navigate("/", { replace: true });
+            });
         }, 1000);
     };
 

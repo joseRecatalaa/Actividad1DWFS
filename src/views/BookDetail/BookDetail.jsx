@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useBooks } from "../../hooks/useBooks.js";
 import { useCarrito } from "../../context/CarritoContext.jsx";
@@ -10,11 +9,6 @@ function BookDetail() {
   const { bookId } = useParams();
   const { books, loading } = useBooks();
   const { addToCarrito } = useCarrito();
-
-  // Cuando abrimos un libro se hace scroll hacia arriba
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [bookId]);
 
   if (loading) {
     return <p className={styles.message}>Cargando...</p>;

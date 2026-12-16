@@ -7,7 +7,7 @@ import Home from "../views/Home/Home.jsx";
 import BookDetail from "../views/BookDetail/BookDetail.jsx";
 import Checkout from '../views/Checkout/Checkout.jsx'
 import Profile from "../views/Profile/Profile.jsx"
-import NotFound from '../views/NotFound'
+import NotFound from '../views/NotFound/NotFound.jsx'
 
 export default function AppRouter() {
     return (
@@ -23,9 +23,10 @@ export default function AppRouter() {
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/profile" element={<Profile />} />
                 </Route>
-            </Route>
 
-            <Route path="*" element={<NotFound />} />
+                {/* Cualquier ruta desconocida muestra el 404 con la cabecera, para poder seguir navegando */}
+                <Route path="*" element={<NotFound />} />
+            </Route>
         </Routes>
     )
 }

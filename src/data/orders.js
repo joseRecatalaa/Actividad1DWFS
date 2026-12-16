@@ -2182,7 +2182,7 @@ export const orders = [
         metodoEnvio: "Digital",
         subtotal: 14.1,
         envio: 0,
-        total: 11.99
+        total: 11.98
     },
     {
         id: 47,

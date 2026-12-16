@@ -1,76 +1,60 @@
 .header {
-    /* Paleta (idéntica a la del footer) */
-    --header-bg: #1b2536;
-    --header-bg-soft: #26334a;
-    --header-border: #3a4a66;
-    --header-text: #f7f1e6;
-    --header-text-dim: #c9bfae;
-    --header-accent: #c58a5b;
-    --header-accent-hover: #d79d70;
-
     position: sticky;
     top: 0;
     z-index: 100;
 
-    background: var(--header-bg);
-    color: var(--header-text);
-    border-bottom: 1px solid var(--header-bg-soft);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-bg-soft);
+    font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.4;
 
     display: flex;
     align-items: center;
     gap: 1rem 2rem;
-    padding: 0.85rem max(1.5rem, calc((100% - 1120px) / 2));
-    box-sizing: border-box;
-}
-
-.header *,
-.header *::before,
-.header *::after {
-    box-sizing: border-box;
+    padding: 0.85rem max(1.5rem, calc((100% - var(--content-width)) / 2));
 }
 
 /* Marca (primer enlace, hijo directo) */
 .header > a {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--font-title);
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--header-text);
+    color: var(--color-text);
     text-decoration: none;
     white-space: nowrap;
 }
 
 /* Enlaces */
 .header a {
-    color: var(--header-text);
+    color: var(--color-text);
     text-decoration: none;
 }
 
 .header nav a,
 .header div a {
-    color: var(--header-text-dim);
+    color: var(--color-text-dim);
     padding: 0.25rem 0;
     border-bottom: 2px solid transparent;
 }
 
 .header nav a:hover,
 .header div a:hover {
-    color: var(--header-text);
-    border-bottom-color: var(--header-accent);
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
 }
 
 /* Enlace activo (NavLink de react-router añade aria-current="page") */
 .header a[aria-current="page"] {
-    color: var(--header-text);
-    border-bottom-color: var(--header-accent);
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
 }
 
 .header a:focus-visible,
 .header input:focus-visible,
 .header button:focus-visible {
-    outline: 2px solid var(--header-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -95,33 +79,33 @@
     flex: 1;
     min-width: 0;
     font: inherit;
-    color: var(--header-text);
-    background: var(--header-bg-soft);
-    border: 1px solid var(--header-border);
+    color: var(--color-text);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
     border-right: none;
     border-radius: 4px 0 0 4px;
     padding: 0.5rem 0.75rem;
 }
 
 .header input::placeholder {
-    color: var(--header-text-dim);
+    color: var(--color-text-dim);
 }
 
 /* Botón principal: texto oscuro sobre cuero para buen contraste */
 .header button {
     font: inherit;
     font-weight: 600;
-    color: var(--header-bg);
-    background: var(--header-accent);
-    border: 1px solid var(--header-accent);
+    color: var(--color-bg);
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
     border-radius: 0 4px 4px 0;
     padding: 0.5rem 1rem;
     cursor: pointer;
 }
 
 .header button:hover {
-    background: var(--header-accent-hover);
-    border-color: var(--header-accent-hover);
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
 }
 
 /* Acciones (cuenta y carrito) */
@@ -138,15 +122,15 @@
     border: none;
     border-bottom: 2px solid transparent;
     border-radius: 0;
-    color: var(--header-text-dim);
+    color: var(--color-text-dim);
     font-weight: 400;
     padding: 0.25rem 0;
 }
 
 .header > div button:hover {
     background: none;
-    color: var(--header-text);
-    border-bottom-color: var(--header-accent);
+    color: var(--color-text);
+    border-bottom-color: var(--color-accent);
 }
 
 /* Contador del carrito */
@@ -159,8 +143,8 @@
     font-weight: 700;
     line-height: 1.4rem;
     text-align: center;
-    color: var(--header-bg);
-    background: var(--header-accent);
+    color: var(--color-bg);
+    background: var(--color-accent);
     border-radius: 999px;
 }
 

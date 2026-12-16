@@ -1,28 +1,25 @@
 import {Link} from 'react-router-dom'
-import "./Landing.css"
+import styles from "./Landing.module.css"
 import BookList from "../../components/BookList/BookList.jsx";
 import {useBooks} from "../../hooks/useBooks.js";
-import {useState} from "react";
 
-const PAGE_SIZE = 8;
+// Número de libros que se muestran en "Novedades"
+const NOVEDADES = 8;
 
 export default function Landing() {
-    const [search, setSearch] = useState("");
-    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-    const { books, loading } = useBooks(search);
-
-    const handleSearch = (value) => {
-        setSearch(value);
-        setVisibleCount(PAGE_SIZE);
-    };
+    const { books, loading } = useBooks();
 
     return (
-        <main className="landing">
+        <main className={styles.landing}>
             <section>
                 <h1>Relatos de Papel</h1>
                 <h2>Ahora también con servicio Web</h2>
-                <p>Descubre más de {books.length} libros en papel y en digital.</p>
-                <p>TU ELIGES!!</p>
+                <p>
+                    {loading
+                        ? "Descubre nuestro catálogo de libros en papel y en digital."
+                        : `Descubre ${books.length} libros en papel y en digital.`}
+                </p>
+                <p>¡TÚ ELIGES!</p>
                 <p>Busca, selecciona y compra desde cualquier dispositivo y lugar.</p>
                 <div>
                     <Link to="/home">Ver catálogo</Link>
@@ -31,7 +28,7 @@ export default function Landing() {
             </section>
             <section>
                 <h2>Novedades</h2>
-                <BookList books={books.slice(0, visibleCount)} />
+                <BookList books={books.slice(0, NOVEDADES)} />
             </section>
             <section>
                 <h2>Empieza a leer hoy</h2>

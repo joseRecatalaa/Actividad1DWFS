@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useState } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 
 const CarritoContext = createContext(null);
@@ -7,8 +7,10 @@ export function CarritoProvider({ children }) {
   const [items, setItems] = useLocalStorage("carrito", []);
   const [isCarritoOpen, setIsCarritoOpen] = useState(false);
 
-  const openCarrito = () => setIsCarritoOpen(true);
-  const closeCarrito = () => setIsCarritoOpen(false);
+  // useCallback mantiene la misma función entre renders, así se puede usar
+  // como dependencia de un useEffect (ver Layout)
+  const openCarrito = useCallback(() => setIsCarritoOpen(true), []);
+  const closeCarrito = useCallback(() => setIsCarritoOpen(false), []);
 
   const addToCarrito = (book) => {
     setItems((current) => {
