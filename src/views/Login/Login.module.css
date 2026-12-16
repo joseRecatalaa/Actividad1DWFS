@@ -1,20 +1,9 @@
 .login {
-    /* Paleta (idéntica a la de header, footer y landing) */
-    --login-bg: #1b2536;
-    --login-bg-soft: #26334a;
-    --login-border: #3a4a66;
-    --login-text: #f7f1e6;
-    --login-text-dim: #c9bfae;
-    --login-accent: #c58a5b;
-    --login-accent-hover: #d79d70;
-    --login-error: #e8806d;
-
-    background: var(--login-bg);
-    color: var(--login-text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
-    box-sizing: border-box;
 
     /* Tarjeta centrada en el espacio disponible */
     display: flex;
@@ -24,35 +13,29 @@
     padding: 3rem 1.5rem;
 }
 
-.login *,
-.login *::before,
-.login *::after {
-    box-sizing: border-box;
-}
-
 /* Tarjeta */
 .login > section {
     width: 100%;
     max-width: 420px;
-    background: var(--login-bg-soft);
-    border: 1px solid var(--login-border);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 2.5rem 2rem;
 }
 
 /* Tipografía */
 .login h1 {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-family: var(--font-title);
     font-size: 1.9rem;
     font-weight: 700;
     line-height: 1.2;
     margin: 0 0 0.5rem;
-    color: var(--login-text);
+    color: var(--color-text);
 }
 
 .login p {
     margin: 0 0 1rem;
-    color: var(--login-text-dim);
+    color: var(--color-text-dim);
 }
 
 /* Formulario */
@@ -69,46 +52,46 @@
     gap: 0.4rem;
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--login-text);
+    color: var(--color-text);
 }
 
 .login input {
     font: inherit;
     font-weight: 400;
-    color: var(--login-text);
-    background: var(--login-bg);
-    border: 1px solid var(--login-border);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     padding: 0.7rem 0.85rem;
     width: 100%;
 }
 
 .login input::placeholder {
-    color: var(--login-text-dim);
+    color: var(--color-text-dim);
 }
 
 .login input:hover {
-    border-color: var(--login-text-dim);
+    border-color: var(--color-text-dim);
 }
 
 .login input:focus-visible {
-    outline: 2px solid var(--login-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 1px;
-    border-color: var(--login-accent);
+    border-color: var(--color-accent);
 }
 
 /* Campo con error (si usas aria-invalid="true") */
 .login input[aria-invalid="true"] {
-    border-color: var(--login-error);
+    border-color: var(--color-error);
 }
 
 /* Botón principal: texto oscuro sobre cuero, como en el header */
 .login button {
     font: inherit;
     font-weight: 600;
-    color: var(--login-bg);
-    background: var(--login-accent);
-    border: 1px solid var(--login-accent);
+    color: var(--color-bg);
+    background: var(--color-accent);
+    border: 1px solid var(--color-accent);
     border-radius: 4px;
     padding: 0.8rem 1.25rem;
     margin-top: 0.25rem;
@@ -116,12 +99,12 @@
 }
 
 .login button:hover {
-    background: var(--login-accent-hover);
-    border-color: var(--login-accent-hover);
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
 }
 
 .login button:focus-visible {
-    outline: 2px solid var(--login-text);
+    outline: 2px solid var(--color-text);
     outline-offset: 3px;
 }
 
@@ -134,25 +117,25 @@
 .login p[role="alert"] {
     margin: 0;
     padding: 0.75rem 1rem;
-    color: var(--login-error);
-    background: var(--login-bg);
-    border-left: 3px solid var(--login-error);
+    color: var(--color-error);
+    background: var(--color-bg);
+    border-left: 3px solid var(--color-error);
     border-radius: 4px;
     font-size: 0.9rem;
 }
 
 /* Enlaces */
 .login a {
-    color: var(--login-accent);
+    color: var(--color-accent);
     text-underline-offset: 3px;
 }
 
 .login a:hover {
-    color: var(--login-accent-hover);
+    color: var(--color-accent-hover);
 }
 
 .login a:focus-visible {
-    outline: 2px solid var(--login-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 3px;
 }

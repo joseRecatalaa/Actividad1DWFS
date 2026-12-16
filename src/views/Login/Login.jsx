@@ -1,4 +1,4 @@
-import "./Login.css"
+import styles from "./Login.module.css"
 import { useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx"
@@ -20,7 +20,7 @@ export default function Login() {
     };
 
     return (
-        <main className="login">
+        <main className={styles.login}>
             <section>
                 <h1>Iniciar sesión</h1>
                 <p>Accede a tu cuenta para comprar y ver tus pedidos.</p>
@@ -37,7 +37,7 @@ export default function Login() {
                                    value={password} onChange={(e) => setPassword(e.target.value)} />
                         </label>
                     </div>
-                    {error && <p className="login-error">{error}</p>}
+                    {error && <p role="alert">{error}</p>}
                     <button type="submit" disabled={isLoading}>
                         {isLoading ? "Iniciando sesión..." : "Iniciar sesión"}
                     </button>

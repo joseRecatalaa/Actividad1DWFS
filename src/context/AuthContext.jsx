@@ -1,64 +1,84 @@
-import { createContext, useContext, useState } from 'react'
-import {users} from "../data/users.js";
-import {useNavigate} from "react-router-dom";
+import { createContext, startTransition, useContext, useEffect, useRef, useState } from "react";
+import { useLocalStorage } from "../hooks/useLocalStorage.js";
+import { users } from "../data/users.js";
+import { useNavigate } from "react-router-dom";
 
-const AuthContext = createContext(null)
+const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
+    const [user, setUser] = useLocalStorage("user", null);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
+    const logoutTimerRef = useRef(null);
+    const navigate = useNavigate();
 
+    useEffect(() => {
+        return () => {
+            if (logoutTimerRef.current) {
+                clearTimeout(logoutTimerRef.current);
+            }
+        };
+    }, []);
 
-  const login = async (email, password) => {
-    setIsLoading(true);
-    setError("");
+    const login = async (email, password) => {
+        setIsLoading(true);
+        setError("");
 
-    if (!email.trim() || !password.trim()){
-      setIsLoading(false);
-      setError("Email y contraseña son obligatorios");
-      return {success: false};
-    }
+        const normalizedEmail = email.trim().toLowerCase();
 
-    try {
-      // Simular petición HTTP
-      await new Promise(resolve => setTimeout(resolve, 1000));
+        if (!normalizedEmail || !password.trim()) {
+            setIsLoading(false);
+            setError("Email y contraseña son obligatorios");
+            return { success: false };
+        }
 
-      const user = users.find(
-          u => u.email === email && u.password === password
-      );
+        try {
+            // Simular petición HTTP
+            await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      if (user) {
-        setUser(user);
-        console.log("Login exitoso para:", user.nombre);
-        setIsLoading(false);
-        return { success: true };
-      } else {
-        setError("Credenciales incorrectas");
-        setIsLoading(false);
-        return { success: false };
-      }
+            const searchedUser = users.find(
+                (u) => u.email.toLowerCase() === normalizedEmail && u.password === password
+            );
 
-    } catch (err){
-      setError("Error en el servidor. Inténtelo de nuevo.")
-      setIsLoading(false);
-      return {success: false};
-    }
-  }
+            if (searchedUser) {
+                const { password: _password, ...safeUser } = searchedUser;
+                setUser(safeUser);
+                console.log("Login exitoso para:", safeUser.nombre);
+                setIsLoading(false);
+                return { success: true };
+            } else {
+                setError("Credenciales incorrectas");
+                setIsLoading(false);
+                return { success: false };
+            }
+        } catch {
+            setError("Error en el servidor. Inténtelo de nuevo.");
+            setIsLoading(false);
+            return { success: false };
+        }
+    };
 
-  const logout = () => {
-    setTimeout(() => {
-      setUser(null);
-      navigate("/");
-    }, 1000)
-  };
+    const logout = () => {
+        if (logoutTimerRef.current) return;
 
-  return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout, isLoading, error }}>
-      {children}
-    </AuthContext.Provider>
-  )
+        setError("");
+        logoutTimerRef.current = setTimeout(() => {
+            logoutTimerRef.current = null;
+            // React Router aplica navigate() como transición. Si setUser(null) va por
+            // separado, se pinta antes y ProtectedRoute manda al usuario a /login.
+            // Dentro de la misma transición, ambos cambios se aplican a la vez.
+            startTransition(() => {
+                setUser(null);
+                navigate("/", { replace: true });
+            });
+        }, 1000);
+    };
+
+    return (
+        <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout, isLoading, error }}>
+            {children}
+        </AuthContext.Provider>
+    );
 }
 
-export const useAuth = () => useContext(AuthContext)
+export const useAuth = () => useContext(AuthContext);

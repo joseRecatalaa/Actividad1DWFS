@@ -1,0 +1,140 @@
+.landing {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Cada sección ocupa todo el ancho; el contenido se centra al ancho máximo (--content-width) */
+.landing > section {
+    padding: 4.5rem max(1.5rem, calc((100% - var(--content-width)) / 2));
+}
+
+/*
+ * Todas las reglas se limitan a los hijos directos de cada sección (">").
+ * Así no afectan a las tarjetas de BookList, que tienen sus propios estilos.
+ */
+
+/* Tipografía */
+.landing > section > h1,
+.landing > section > h2 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+    color: var(--color-text);
+}
+
+.landing > section > h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    max-width: 18ch;
+}
+
+.landing > section > h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2rem;
+}
+
+.landing > section > p {
+    margin: 0 0 1rem;
+    color: var(--color-text-dim);
+}
+
+/* 1. Hero */
+.landing > section:first-child {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.landing > section:first-child > p {
+    font-size: 1.2rem;
+    max-width: 48ch;
+    margin-bottom: 2rem;
+}
+
+.landing > section:first-child > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Botón principal: texto oscuro sobre cuero, como en el header */
+.landing > section:first-child > div > a,
+.landing > section:last-child > a {
+    display: inline-block;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.8rem 1.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-bg);
+}
+
+.landing > section:first-child > div > a:hover,
+.landing > section:last-child > a:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+}
+
+.landing > section:first-child > div > a:focus-visible,
+.landing > section:last-child > a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Botón secundario (segundo enlace del hero) */
+.landing > section:first-child > div > a + a {
+    background: transparent;
+    border-color: var(--color-text-dim);
+    color: var(--color-text);
+}
+
+.landing > section:first-child > div > a + a:hover {
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+}
+
+/* 2. Novedades: tarjetas más anchas que en el catálogo */
+.landing > section:nth-child(2) {
+    border-top: 1px solid var(--color-bg-soft);
+}
+
+.landing > section:nth-child(2) > ul {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 2rem;
+}
+
+/* 3. Llamada final */
+.landing > section:last-child {
+    text-align: center;
+    background: var(--color-bg-soft);
+}
+
+.landing > section:last-child > h2 {
+    margin-bottom: 0.75rem;
+}
+
+.landing > section:last-child > p {
+    margin-bottom: 2rem;
+}
+
+/* Móvil */
+@media (max-width: 520px) {
+    .landing > section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .landing > section:first-child {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .landing > section:first-child > div > a {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+}
