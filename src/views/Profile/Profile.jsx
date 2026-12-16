@@ -1,5 +1,5 @@
 import { useAuth } from "../../context/AuthContext.jsx";
-import { orders } from "../../data/orders.js";
+import { useOrders } from "../../hooks/useOrders.js";
 import OrderList from "../../components/OrderList/OrderList.jsx";
 import styles from "./Profile.module.css";
 
@@ -7,9 +7,10 @@ const formatDate = (date) => new Date(date).toLocaleDateString("es-ES");
 
 export default function Profile() {
   const { user, logout } = useAuth();
+  const { getOrdersByUser } = useOrders();
 
   // Pedidos del usuario autenticado; OrderList se queda con los 5 más recientes
-  const userOrders = orders.filter((order) => order.user.id === user.id);
+  const userOrders = getOrdersByUser(user.id);
 
   const { calle, cp, ciudad, pais } = user.direccion;
 
