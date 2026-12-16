@@ -2,31 +2,31 @@
 
 Este documento recoge cómo hemos usado la inteligencia artificial en el desarrollo del front-end de **Relatos de Papel** (Actividad 1 de Desarrollo Web: Full Stack), tal y como pide el enunciado.
 
-## Herramienta utilizada
+## Herramientas utilizadas
 
-|                 |                                                                                                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asistente       | **Claude Code** (extensión de VS Code)                                                                                                                                              |
-| Modelo          | **Claude Opus 5.5**, esfuerzo medio                                                                                                                                                 |
-| Modo de trabajo | Agente con acceso al repositorio: lee el código, propone y aplica cambios, ejecuta `npm run build` y `npm run lint` y prueba la aplicación en el navegador con **Claude in Chrome** |
+|                 |                                                                                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Asistentes      | **Claude Code** (extensión de VS Code) y **Google Antigravity** (extensión de VS Code para retoques finales de interfaz y documentación)                                                                   |
+| Modelos         | **Claude Opus 5.5** (esfuerzo medio, prompts 1–6) y **Gemini 4 Neon** (esfuerzo alto, prompt 7 y actualización documental)                                                            |
+| Modo de trabajo | Agentes con acceso al repositorio: leen el código, proponen y aplican cambios, ejecutan `npm run build` y `npm run lint` y prueban la aplicación en el navegador (**Claude in Chrome** y **Playwright**) |
 
 Todos los cambios que propuso la IA se revisaron antes de incorporarlos.
 
 ## Resumen de resultados
 
-| Indicador                              | Valor aproximado               |
-| -------------------------------------- | ------------------------------ |
-| Respuestas correctas                   | **≈ 85 %**                     |
-| Respuestas parcialmente correctas      | **≈ 10 %**                     |
-| **Correctas o parcialmente correctas** | **≈ 95 %**                     |
-| Respuestas incorrectas                 | **≈ 5 %**                      |
-| Líneas de código generadas con IA      | **≈ 14.000** (detalle abajo)   |
-| Tiempo ahorrado estimado               | **≈ 45 horas** (detalle abajo) |
+| Indicador                              | Valor aproximado                 |
+| -------------------------------------- | -------------------------------- |
+| Respuestas correctas                   | **≈ 80 %**                       |
+| Respuestas parcialmente correctas      | **≈ 15 %**                       |
+| **Correctas o parcialmente correctas** | **≈ 95 %**                       |
+| Respuestas incorrectas                 | **≈ 5 %**                        |
+| Líneas de código generadas con IA      | **≈ 14.000** (detalle abajo)     |
+| Tiempo ahorrado estimado               | **≈ 46,5 horas** (detalle abajo) |
 
 ### Cómo hemos medido las respuestas
 
 - **Correcta**: el resultado se pudo usar tal cual y pasó el build, el lint y la prueba en el navegador.
-- **Parcialmente correcta**: el resultado era válido, pero hubo que corregir o completar algo. Por ejemplo, en la revisión del enrutado la IA hizo una primera prueba de "Atrás / Adelante" con recargas completas de página, que no reproducían el caso real. Se dio cuenta, la repitió con navegación interna y entonces sí validó el arreglo.
+- **Parcialmente correcta**: el resultado era válido, pero hubo que corregir, simplificar o completar algo. Por ejemplo, en la revisión del enrutado la IA hizo una primera prueba de "Atrás / Adelante" con recargas completas de página que no reproducían el caso real, y en la animación de cierre del carrito propuso inicialmente un fallback en JavaScript para Firefox/Safari que añadía complejidad innecesaria y pedimos simplificar a CSS puro.
 - **Incorrecta**: la propuesta no servía y hubo que descartarla. Por ejemplo, en el README generó primero una fila de usuario de prueba con un email inventado (`usuario5@example.com`) en lugar de uno real del fichero `users.js`. Se sustituyó por un usuario que existe.
 
 ### Líneas de código generadas con IA
@@ -34,22 +34,23 @@ Todos los cambios que propuso la IA se revisaron antes de incorporarlos.
 | Parte                                                           | Líneas aprox. |
 | --------------------------------------------------------------- | ------------- |
 | Datos mock (`src/data/`: 500 libros, 50 usuarios, 50 pedidos)   | ≈ 11.900      |
-| Estilos (`index.css` y los módulos CSS de componentes y vistas) | ≈ 1.700       |
-| JavaScript/JSX (componentes, hooks, contextos y correcciones)   | ≈ 100         |
-| Documentación (README y este documento)                         | ≈ 200         |
-| **Total**                                                       | **≈ 13.650**  |
+| Estilos (`index.css` y los módulos CSS de componentes y vistas) | ≈ 1.500       |
+| JavaScript/JSX (componentes, hooks, contextos y correcciones)   | ≈ 150         |
+| Documentación (`README.md` y este documento)                    | ≈ 450         |
+| **Total**                                                       | **≈ 14.000**  |
 
 ### Tiempo ahorrado
 
-| Tarea                                                              | Sin IA     | Con IA    | Ahorro     |
-| ------------------------------------------------------------------ | ---------- | --------- | ---------- |
-| Crear y verificar 600 registros de datos coherentes entre sí       | ≈ 16 h     | ≈ 1 h     | ≈ 15 h     |
-| Escribir los estilos de la aplicación y unificarlos en módulos CSS | ≈ 14 h     | ≈ 2 h     | ≈ 12 h     |
-| Revisar el enrutado y encontrar y corregir sus fallos              | ≈ 6 h      | ≈ 1 h     | ≈ 5 h      |
-| Revisar el proyecto contra los criterios de evaluación             | ≈ 4 h      | ≈ 0,5 h   | ≈ 3,5 h    |
-| Probar a fondo la aplicación en el navegador                       | ≈ 6 h      | ≈ 1 h     | ≈ 5 h      |
-| Documentación (README y uso de la IA)                              | ≈ 5 h      | ≈ 0,5 h   | ≈ 4,5 h    |
-| **Total**                                                          | **≈ 51 h** | **≈ 6 h** | **≈ 45 h** |
+| Tarea                                                              | Sin IA       | Con IA      | Ahorro       |
+| ------------------------------------------------------------------ | ------------ | ----------- | ------------ |
+| Crear y verificar 600 registros de datos coherentes entre sí       | ≈ 16 h       | ≈ 1 h       | ≈ 15 h       |
+| Escribir los estilos de la aplicación y unificarlos en módulos CSS | ≈ 14 h       | ≈ 2 h       | ≈ 12 h       |
+| Revisar el enrutado y encontrar y corregir sus fallos              | ≈ 6 h        | ≈ 1 h       | ≈ 5 h        |
+| Revisar el proyecto contra los criterios de evaluación             | ≈ 4 h        | ≈ 0,5 h     | ≈ 3,5 h      |
+| Probar a fondo la aplicación en el navegador                       | ≈ 6 h        | ≈ 1 h       | ≈ 5 h        |
+| Animación de cierre del carrito y ajustes finales de interfaz      | ≈ 2 h        | ≈ 0,5 h     | ≈ 1,5 h      |
+| Documentación (`README.md` y uso de la IA)                         | ≈ 5 h        | ≈ 0,5 h     | ≈ 4,5 h      |
+| **Total**                                                          | **≈ 53 h**   | **≈ 6,5 h** | **≈ 46,5 h** |
 
 ---
 
@@ -291,8 +292,27 @@ archivo afectado.
 
 ---
 
+### Prompt 7: animación simétrica de cierre del carrito (con Google Antigravity)
+
+```
+El carrito se abre con un efecto de entrada desde la derecha hacia la izquierda,
+pero cuando se cierra lo hace de forma abrupta. Quiero que el cierre sea igual
+que el efecto de entrada pero invertido (desplazamiento de la izquierda a la
+derecha) simulando que aparece y desaparece por el lateral derecho de la pantalla.
+```
+
+**Resultado**:
+
+- Detectó las dos causas del cierre abrupto: `Layout.jsx` desmontaba `<Carrito />` en cuanto `isCarritoOpen` pasaba a `false` (destruyendo el `<dialog>` antes de poder animar) y `Carrito.module.css` solo definía un `@keyframes slide-in` de entrada.
+- Mantuvo `<Carrito />` montado mientras `hasCarrito` es verdadero, sincronizando `showModal()` y `close()` desde `useEffect`, y sustituyó `@keyframes` por transiciones CSS de entrada y salida en la *top layer* (`@starting-style`, `transition-behavior: allow-discrete`, `overlay`, fundido de `::backdrop` y respeto a `prefers-reduced-motion`).
+- **Iteración tras revisión**: la primera versión incluía unas 60 líneas de JavaScript como fallback para navegadores sin soporte nativo de salida en `top-layer` (Firefox y Safari). Al revisar el código, preguntamos para qué servían esas funciones y decidimos simplificarlo para dejar toda la animación únicamente en `Carrito.module.css`, verificando de nuevo `npm run lint` y `npm run build`.
+
+**Valoración**: parcialmente correcta (la primera solución funcionaba pero introducía complejidad extra no deseada; tras pedir la simplificación, el resultado final quedó limpio y en CSS puro).
+
+---
+
 ## Conclusiones
 
 - La IA nos ha ahorrado sobre todo el trabajo más repetitivo: generar y comprobar los datos mock y escribir y ordenar el CSS.
 - Donde más valor ha aportado ha sido en **encontrar fallos que no habíamos visto** en nuestras pruebas manuales: el pedido con el total mal redondeado, el logout que acababa en `/login`, el parpadeo del checkout y el mensaje de error del login sin estilo.
-- Sus propuestas hay que revisarlas siempre: alguna prueba o dato inicial no era correcto y se tuvo que corregir.
+- Sus propuestas hay que revisarlas siempre, tanto para detectar datos o pruebas incorrectas como para evitar complejidad innecesaria (como el fallback en JavaScript del carrito que decidimos simplificar a CSS puro).

@@ -15,7 +15,7 @@ export default function Checkout() {
     const [discountCode, setDiscountCode] = useState("");
     const [discountError, setDiscountError] = useState("");
     const [discountApplied, setDiscountApplied] = useState(null);
-    const hasPhysicalBooks = items.some(item => item.formato === "Físico");
+    const hasPhysicalBooks = items.some(item => item.formato?.toLowerCase() === "físico");
 
     const [delivery, setDelivery] = useState(
         {
@@ -215,7 +215,18 @@ export default function Checkout() {
                         </div>
                     ) : (
                         <div className={styles.noDiscount}>
-                            <input type="text" placeholder="Código de descuento" value={discountCode} onChange={(e) => setDiscountCode(e.target.value)} />
+                            <input
+                                type="text"
+                                placeholder="Código de descuento"
+                                value={discountCode}
+                                onChange={(e) => setDiscountCode(e.target.value)}
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        e.preventDefault();
+                                        handleApplyDiscount();
+                                    }
+                                }}
+                            />
                             <button type="button" onClick={handleApplyDiscount}>Aplicar</button>
                             {discountError && <p className={styles.error}>{discountError}</p>}
                         </div>

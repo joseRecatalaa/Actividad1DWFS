@@ -6,7 +6,7 @@ import Carrito from "./Carrito/Carrito.jsx";
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const { isCarritoOpen, closeCarrito } = useCarrito();
+  const { closeCarrito } = useCarrito();
 
   // El carrito solo está disponible en Home y en la vista de libro
   const hasCarrito = pathname === "/home" || pathname.startsWith("/books/");
@@ -24,7 +24,7 @@ export default function Layout() {
       <main>
         <Outlet />
       </main>
-      {hasCarrito && isCarritoOpen && <Carrito />}
+      {hasCarrito && <Carrito />}
     </>
   );
 }

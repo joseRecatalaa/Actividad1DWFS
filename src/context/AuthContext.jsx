@@ -1,4 +1,4 @@
-import { createContext, startTransition, useContext, useEffect, useRef, useState } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage.js";
 import { users } from "../data/users.js";
 import { useNavigate } from "react-router-dom";
@@ -11,6 +11,8 @@ export function AuthProvider({ children }) {
     const [error, setError] = useState("");
     const logoutTimerRef = useRef(null);
     const navigate = useNavigate();
+
+    const clearError = useCallback(() => setError(""), []);
 
     useEffect(() => {
         return () => {
@@ -43,7 +45,6 @@ export function AuthProvider({ children }) {
             if (searchedUser) {
                 const { password: _password, ...safeUser } = searchedUser;
                 setUser(safeUser);
-                console.log("Login exitoso para:", safeUser.nombre);
                 setIsLoading(false);
                 return { success: true };
             } else {
@@ -75,7 +76,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout, isLoading, error }}>
+        <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, logout, isLoading, error, clearError }}>
             {children}
         </AuthContext.Provider>
     );
