@@ -11,6 +11,9 @@
 
   --font-title: "Playfair Display", Georgia, serif;
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Ancho máximo del contenido centrado */
+  --content-width: 1120px;
 }
 
 *,

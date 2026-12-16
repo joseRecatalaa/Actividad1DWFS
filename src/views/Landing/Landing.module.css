@@ -1,41 +1,25 @@
 .landing {
-    /* Paleta (idéntica a la de header y footer) */
-    --landing-bg: #1b2536;
-    --landing-bg-soft: #26334a;
-    --landing-border: #3a4a66;
-    --landing-text: #f7f1e6;
-    --landing-text-dim: #c9bfae;
-    --landing-accent: #c58a5b;
-    --landing-accent-hover: #d79d70;
-
-    background: var(--landing-bg);
-    color: var(--landing-text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.6;
-    box-sizing: border-box;
 }
 
-.landing *,
-.landing *::before,
-.landing *::after {
-    box-sizing: border-box;
-}
-
-/* Cada sección ocupa todo el ancho; el contenido se centra a 1120px */
+/* Cada sección ocupa todo el ancho; el contenido se centra al ancho máximo (--content-width) */
 .landing > section {
-    padding: 4.5rem max(1.5rem, calc((100% - 1120px) / 2));
+    padding: 4.5rem max(1.5rem, calc((100% - var(--content-width)) / 2));
 }
 
 /* Tipografía */
 .landing h1,
 .landing h2,
 .landing h3 {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-family: var(--font-title);
     font-weight: 700;
     line-height: 1.2;
     margin: 0 0 1rem;
-    color: var(--landing-text);
+    color: var(--color-text);
 }
 
 .landing h1 {
@@ -55,21 +39,21 @@
 
 .landing p {
     margin: 0 0 1rem;
-    color: var(--landing-text-dim);
+    color: var(--color-text-dim);
 }
 
 /* Enlaces */
 .landing a {
-    color: var(--landing-text-dim);
+    color: var(--color-text-dim);
     text-underline-offset: 3px;
 }
 
 .landing a:hover {
-    color: var(--landing-text);
+    color: var(--color-text);
 }
 
 .landing a:focus-visible {
-    outline: 2px solid var(--landing-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 3px;
 }
@@ -100,34 +84,34 @@
     text-decoration: none;
     padding: 0.8rem 1.6rem;
     border-radius: 4px;
-    border: 1px solid var(--landing-accent);
-    background: var(--landing-accent);
-    color: var(--landing-bg);
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-bg);
 }
 
 .landing > section:first-child a:hover,
 .landing > section:last-child a:hover {
-    background: var(--landing-accent-hover);
-    border-color: var(--landing-accent-hover);
-    color: var(--landing-bg);
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-bg);
 }
 
 /* Botón secundario (segundo enlace del hero) */
 .landing > section:first-child a + a {
     background: transparent;
-    border-color: var(--landing-text-dim);
-    color: var(--landing-text);
+    border-color: var(--color-text-dim);
+    color: var(--color-text);
 }
 
 .landing > section:first-child a + a:hover {
-    background: var(--landing-text);
-    border-color: var(--landing-text);
-    color: var(--landing-bg);
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
 }
 
 /* 2. Novedades: rejilla de tarjetas */
 .landing > section:nth-child(2) {
-    border-top: 1px solid var(--landing-bg-soft);
+    border-top: 1px solid var(--color-bg-soft);
 }
 
 .landing > section:nth-child(2) > div {
@@ -137,8 +121,8 @@
 }
 
 .landing article {
-    background: var(--landing-bg-soft);
-    border: 1px solid var(--landing-border);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
     padding: 1.5rem;
     transition: transform 0.15s ease, border-color 0.15s ease;
@@ -146,7 +130,7 @@
 
 .landing article:hover {
     transform: translateY(-3px);
-    border-color: var(--landing-accent);
+    border-color: var(--color-accent);
 }
 
 .landing article p {
@@ -154,17 +138,17 @@
 }
 
 .landing article a {
-    color: var(--landing-accent);
+    color: var(--color-accent);
     font-weight: 600;
 }
 
 .landing article a:hover {
-    color: var(--landing-accent-hover);
+    color: var(--color-accent-hover);
 }
 
 /* 3. Ventajas: franja en el tono suave */
 .landing > section:nth-child(3) {
-    background: var(--landing-bg-soft);
+    background: var(--color-bg-soft);
 }
 
 .landing ul {
@@ -177,7 +161,7 @@
 }
 
 .landing li h3 {
-    border-top: 3px solid var(--landing-accent);
+    border-top: 3px solid var(--color-accent);
     padding-top: 1rem;
 }
 
@@ -188,7 +172,7 @@
 /* 4. Llamada final */
 .landing > section:last-child {
     text-align: center;
-    border-top: 1px solid var(--landing-bg-soft);
+    border-top: 1px solid var(--color-bg-soft);
 }
 
 .landing > section:last-child h2 {

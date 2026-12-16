@@ -1,14 +1,14 @@
 import { Link, NavLink } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
-import "./Header.css";
+import styles from "./Header.module.css";
 
 export default function Header({ hasCarrito }) {
   const { totalItems, openCarrito } = useCarrito();
   const { user, isAuthenticated } = useAuth();
 
   return (
-    <header className="header">
+    <header className={styles.header}>
       <Link to="/home">Relatos de Papel</Link>
       <div>
         {isAuthenticated ? (

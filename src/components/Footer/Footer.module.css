@@ -1,53 +1,39 @@
 .footer {
-    /* Paleta */
-    --footer-bg: #1b2536;
-    --footer-bg-soft: #26334a;
-    --footer-text: #f7f1e6;
-    --footer-text-dim: #c9bfae;
-    --footer-accent: #c58a5b;
-
-    background: var(--footer-bg);
-    color: var(--footer-text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
     font-size: 0.95rem;
     line-height: 1.6;
     margin-top: 0rem;
 
-    /* Contenido centrado a 1120px máx. */
-    padding: 3rem max(1.5rem, calc((100% - 1120px) / 2)) 0;
+    /* Contenido centrado al ancho máximo (--content-width) */
+    padding: 3rem max(1.5rem, calc((100% - var(--content-width)) / 2)) 0;
 
     display: grid;
     grid-template-columns: 1.6fr repeat(3, 1fr);
     gap: 2.5rem;
-    box-sizing: border-box;
-}
-
-.footer *,
-.footer *::before,
-.footer *::after {
-    box-sizing: border-box;
 }
 
 /* Tipografía */
 .footer h2 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--font-title);
     font-size: 1.6rem;
     font-weight: 700;
     margin: 0 0 0.75rem;
-    color: var(--footer-text);
+    color: var(--color-text);
 }
 
 .footer h3 {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: var(--font-title);
     font-size: 1.05rem;
     font-weight: 700;
     margin: 0 0 0.75rem;
-    color: var(--footer-accent);
+    color: var(--color-accent);
 }
 
 .footer p {
     margin: 0 0 1.5rem;
-    color: var(--footer-text-dim);
+    color: var(--color-text-dim);
     max-width: 34ch;
 }
 
@@ -63,19 +49,19 @@
 }
 
 .footer a {
-    color: var(--footer-text-dim);
+    color: var(--color-text-dim);
     text-decoration: none;
 }
 
 .footer a:hover {
-    color: var(--footer-text);
+    color: var(--color-text);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
 .footer a:focus-visible,
 .footer select:focus-visible {
-    outline: 2px solid var(--footer-accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
 }
@@ -85,13 +71,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--footer-text-dim);
+    color: var(--color-text-dim);
 }
 
 .footer select {
-    background: var(--footer-bg-soft);
-    color: var(--footer-text);
-    border: 1px solid var(--footer-text-dim);
+    background: var(--color-bg-soft);
+    color: var(--color-text);
+    border: 1px solid var(--color-text-dim);
     border-radius: 4px;
     padding: 0.35rem 0.6rem;
     font: inherit;
@@ -100,14 +86,14 @@
 /* Franja inferior (el div ocupa todo el ancho) */
 .footer > div {
     grid-column: 1 / -1;
-    border-top: 1px solid var(--footer-bg-soft);
+    border-top: 1px solid var(--color-bg-soft);
     padding: 1.25rem 0 2rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem 2rem;
-    color: var(--footer-text-dim);
+    color: var(--color-text-dim);
     font-size: 0.875rem;
 }
 

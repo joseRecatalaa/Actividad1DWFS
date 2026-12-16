@@ -1,5 +1,5 @@
 import {Link} from 'react-router-dom'
-import "./Landing.css"
+import styles from "./Landing.module.css"
 import BookList from "../../components/BookList/BookList.jsx";
 import {useBooks} from "../../hooks/useBooks.js";
 
@@ -10,7 +10,7 @@ export default function Landing() {
     const { books, loading } = useBooks();
 
     return (
-        <main className="landing">
+        <main className={styles.landing}>
             <section>
                 <h1>Relatos de Papel</h1>
                 <h2>Ahora también con servicio Web</h2>
