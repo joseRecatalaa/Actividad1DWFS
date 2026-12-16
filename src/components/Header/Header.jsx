@@ -11,6 +11,7 @@ export default function Header({ hasCarrito }) {
     <header className={styles.header}>
       <Link to="/home">Relatos de Papel</Link>
       <div>
+        <NavLink to="/home">Catálogo</NavLink>
         {isAuthenticated ? (
           <NavLink to="/profile">Hola, {user.nombre}</NavLink>
         ) : (

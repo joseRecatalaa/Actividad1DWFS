@@ -88,7 +88,8 @@ export default function Checkout() {
         const orderLabel = createdOrder ? ` #${String(createdOrder.id).padStart(4, "0")}` : "";
         window.alert(`¡Pedido${orderLabel} confirmado! Total: ${formatPrice(totalAfterDiscount)}`);
         clearCarrito();
-        navigate("/home");
+        // replace: al pulsar "Atrás" no se vuelve al checkout de un pedido ya pagado
+        navigate("/home", { replace: true });
     };
 
     if (items.length === 0) {

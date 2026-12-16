@@ -23,9 +23,10 @@ export default function AppRouter() {
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/profile" element={<Profile />} />
                 </Route>
-            </Route>
 
-            <Route path="*" element={<NotFound />} />
+                {/* Cualquier ruta desconocida muestra el 404 con la cabecera, para poder seguir navegando */}
+                <Route path="*" element={<NotFound />} />
+            </Route>
         </Routes>
     )
 }
