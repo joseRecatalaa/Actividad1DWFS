@@ -11,10 +11,14 @@
     padding: 4.5rem max(1.5rem, calc((100% - var(--content-width)) / 2));
 }
 
+/*
+ * Todas las reglas se limitan a los hijos directos de cada sección (">").
+ * Así no afectan a las tarjetas de BookList, que tienen sus propios estilos.
+ */
+
 /* Tipografía */
-.landing h1,
-.landing h2,
-.landing h3 {
+.landing > section > h1,
+.landing > section > h2 {
     font-family: var(--font-title);
     font-weight: 700;
     line-height: 1.2;
@@ -22,40 +26,19 @@
     color: var(--color-text);
 }
 
-.landing h1 {
+.landing > section > h1 {
     font-size: clamp(2.2rem, 5vw, 3.6rem);
     max-width: 18ch;
 }
 
-.landing h2 {
+.landing > section > h2 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
     margin-bottom: 2rem;
 }
 
-.landing h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.4rem;
-}
-
-.landing p {
+.landing > section > p {
     margin: 0 0 1rem;
     color: var(--color-text-dim);
-}
-
-/* Enlaces */
-.landing a {
-    color: var(--color-text-dim);
-    text-underline-offset: 3px;
-}
-
-.landing a:hover {
-    color: var(--color-text);
-}
-
-.landing a:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 3px;
 }
 
 /* 1. Hero */
@@ -64,21 +47,21 @@
     padding-bottom: 6rem;
 }
 
-.landing > section:first-child p {
+.landing > section:first-child > p {
     font-size: 1.2rem;
     max-width: 48ch;
     margin-bottom: 2rem;
 }
 
-.landing > section:first-child div {
+.landing > section:first-child > div {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
 }
 
 /* Botón principal: texto oscuro sobre cuero, como en el header */
-.landing > section:first-child a,
-.landing > section:last-child a {
+.landing > section:first-child > div > a,
+.landing > section:last-child > a {
     display: inline-block;
     font-weight: 600;
     text-decoration: none;
@@ -89,97 +72,52 @@
     color: var(--color-bg);
 }
 
-.landing > section:first-child a:hover,
-.landing > section:last-child a:hover {
+.landing > section:first-child > div > a:hover,
+.landing > section:last-child > a:hover {
     background: var(--color-accent-hover);
     border-color: var(--color-accent-hover);
-    color: var(--color-bg);
+}
+
+.landing > section:first-child > div > a:focus-visible,
+.landing > section:last-child > a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
 /* Botón secundario (segundo enlace del hero) */
-.landing > section:first-child a + a {
+.landing > section:first-child > div > a + a {
     background: transparent;
     border-color: var(--color-text-dim);
     color: var(--color-text);
 }
 
-.landing > section:first-child a + a:hover {
+.landing > section:first-child > div > a + a:hover {
     background: var(--color-text);
     border-color: var(--color-text);
     color: var(--color-bg);
 }
 
-/* 2. Novedades: rejilla de tarjetas */
+/* 2. Novedades: tarjetas más anchas que en el catálogo */
 .landing > section:nth-child(2) {
     border-top: 1px solid var(--color-bg-soft);
 }
 
-.landing > section:nth-child(2) > div {
-    display: grid;
+.landing > section:nth-child(2) > ul {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
-}
-
-.landing article {
-    background: var(--color-bg-soft);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    padding: 1.5rem;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.landing article:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-accent);
-}
-
-.landing article p {
-    margin-bottom: 1rem;
-}
-
-.landing article a {
-    color: var(--color-accent);
-    font-weight: 600;
-}
-
-.landing article a:hover {
-    color: var(--color-accent-hover);
-}
-
-/* 3. Ventajas: franja en el tono suave */
-.landing > section:nth-child(3) {
-    background: var(--color-bg-soft);
-}
-
-.landing ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 2rem;
 }
 
-.landing li h3 {
-    border-top: 3px solid var(--color-accent);
-    padding-top: 1rem;
-}
-
-.landing li p {
-    margin: 0;
-}
-
-/* 4. Llamada final */
+/* 3. Llamada final */
 .landing > section:last-child {
     text-align: center;
-    border-top: 1px solid var(--color-bg-soft);
+    background: var(--color-bg-soft);
 }
 
-.landing > section:last-child h2 {
+.landing > section:last-child > h2 {
     margin-bottom: 0.75rem;
 }
 
-.landing > section:last-child p {
+.landing > section:last-child > p {
     margin-bottom: 2rem;
 }
 
@@ -195,7 +133,7 @@
         padding-bottom: 3.5rem;
     }
 
-    .landing > section:first-child a {
+    .landing > section:first-child > div > a {
         flex: 1 1 100%;
         text-align: center;
     }
