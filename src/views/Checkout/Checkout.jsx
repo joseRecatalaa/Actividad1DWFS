@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, startTransition, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCarrito } from "../../context/CarritoContext";
 import { useAuth } from "../../context/AuthContext";
@@ -87,9 +87,14 @@ export default function Checkout() {
 
         const orderLabel = createdOrder ? ` #${String(createdOrder.id).padStart(4, "0")}` : "";
         window.alert(`¡Pedido${orderLabel} confirmado! Total: ${formatPrice(totalAfterDiscount)}`);
-        clearCarrito();
-        // replace: al pulsar "Atrás" no se vuelve al checkout de un pedido ya pagado
-        navigate("/home", { replace: true });
+        // Vaciar y redirigir en la misma transición: así no se pinta un instante
+        // "Tu carrito está vacío" antes de llegar al catálogo (React Router 7
+        // aplica navigate() como transición)
+        startTransition(() => {
+            clearCarrito();
+            // replace: al pulsar "Atrás" no se vuelve al checkout de un pedido ya pagado
+            navigate("/home", { replace: true });
+        });
     };
 
     if (items.length === 0) {
