@@ -86,7 +86,7 @@ src/
 - [x] Checkout protegido: `window.alert` → vaciar carrito → redirigir a Home
 - [x] Perfil protegido: datos + últimos 5 pedidos
 - [x] Datos mock y estilos CSS generados con IA
-- [ ] Documentación del uso de IA (prompts, porcentajes, líneas generadas y tiempo ahorrado)
+- [x] Documentación del uso de IA en [UsoDeLaIA.md](UsoDeLaIA.md) (prompts, porcentajes, líneas generadas y tiempo ahorrado)
 - [x] Despliegue en Vercel
 
 ## Flujo de ramas
