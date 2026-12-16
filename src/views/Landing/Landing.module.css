@@ -6,9 +6,9 @@
     line-height: 1.6;
 }
 
-/* Cada sección ocupa todo el ancho; el contenido se centra al ancho máximo (--content-width) */
+/* Cada sección ocupa todo el ancho; el contenido se centra alineado con el resto de vistas */
 .landing > section {
-    padding: 4.5rem max(1.5rem, calc((100% - var(--content-width)) / 2));
+    padding: 4.5rem max(1.5rem, calc((100% - var(--content-width)) / 2 + 1.5rem));
 }
 
 /*
